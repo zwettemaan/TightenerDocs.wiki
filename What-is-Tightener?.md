@@ -50,7 +50,7 @@ What's worse: the tools that I _do_ use are neglected and have fallen by the way
 
 Adobe is hard at work building UXP (User Experience Platform). 
 
-UXP is very cool and all that, but it is heavy on the user interface end and light or non-existent on the functionality end.
+UXP is very cool and all that, but it is heavy on the user interface end and light or non-existent when it comes to automating app core functionality.
 
 For the kind of work I do, UXP is highly irrelevant.
 
