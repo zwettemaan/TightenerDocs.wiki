@@ -1,0 +1,131 @@
+# What is Tightener?
+
+Tightener is 'automation glue'. 
+
+It helps scripting various applications by adding a standardized API to a range of apps. 
+
+This API is independent of the application being controlled or the scripting language being used for controlling the apps.
+
+The apps being controlled can be anything, including Adobe Creative Cloud® apps like InDesign® or Illustrator®.
+
+The controlling scripts could be written in any language: JavaScript, Python, PHP, C++...
+
+Example use cases:
+
+- An InDesign user interactively developing a Python script in a Jupyter Notebook.
+
+- An InDesign Server user interactively developing a Python script in a Jupyter Notebook.
+
+- A Node/JS developer writing JavaScript code to control Illustrator
+
+- A UXP developer building a UI and using Tightener to interact with the app DOM
+
+# Design principles
+
+Tightener is all about 'separation of concerns'. 
+
+Tightener:
+- does not dictate what scripting language you should use
+- does not dictate what user interface framework (if any) you should use
+- is not limited to a small set of apps
+- is easy to integrate because it has no external dependencies
+
+All you need is a standard C++ 11 compiler with the Standard C++ library.
+
+Tightener can be integrated into any environment that offers C or C++ bindings. This includes Adobe Creative Cloud applications, QuarkXPress,...
+
+# Why Tightener
+
+Tightener came about because I wanted to solve a number of glaring issues in Adobe's strategy for automating its Creative Cloud apps.
+
+From my perspective, with the kind of work I do, Adobe has been tone-deaf for many years.
+
+They do what they do, but none of the new stuff they're creating is relevant for my line of work. 
+
+What's worse: the tools that I _do_ use are neglected and have fallen by the wayside.
+
+## UI is not my prime concern
+
+Adobe is hard at work building UXP (User Experience Platform). 
+
+UXP is very cool and all that, but it is heavy on the user interface end and light or non-existent on the functionality end.
+
+For the kind of work I do, UXP is highly irrelevant.
+
+What use is a great set of UI tools if all you can do is 'open document' and 'close document'?
+
+If I had the choice between 
+
+- no UI tools, but deep interaction with the target app functionality
+- beautiful UI tools, but all you can do is basic stuff, like open and close documents.
+
+I'd choose option #1. 
+
+At the moment, we're getting option #2. We can now make beautiful UIs but there is not much you can automate.
+
+## ExtendScript: on life support
+
+ExtendScript offers us a usable way to access the various document DOMs, but ExtendScript is dying.
+
+The available tools are suffering from neglect and one by one, they become unusable.
+
+And then there are the endless breaking changes.
+
+All too often, I have to urgently fix problems caused by breaking changes by Adobe.
+
+## Between a rock and a hard place
+
+I think we will soon be in a situation where the old does not work any more, and the new does not work yet.
+
+That’s called ‘being between a rock and a hard place’.
+
+The goal is to provide us with what I think we need (DOM access), and reduce our exposure to breaking changes by Adobe.
+
+This project should help limit the damage caused by breaking changes and give us a little bit more control over timely fixes.
+
+# Separation of concerns
+
+There are a number of concerns that I keep in mind.
+
+## Independent of Programming Language
+
+I want to separate the DOM from the scripting automation language used. 
+
+ExtendScript forces us to use a JavaScript variant to access an app’s DOM. If you want to use, say, Python, to automate an Adobe Creative Cloud app, you’re out of luck.
+
+That does not need to be so.
+
+DOM access and the scripting or programming language used are two separate concerns and they should also be separated into independent parts of the automation support infrastructure.
+
+What language you use, what IDE you use, what debugger you use... should all be irrelevant to Tightener.
+
+## No External Dependencies
+
+Tightener has been built _without_ external dependencies. All you need is a C++ 11 compiler and the standard C++ library.
+
+The aim is to make integrating Tightener into any plug-in code easy, and not cause any 'dependency hell'.
+
+InDesign plug-in developers know what I am talking about. 
+
+A major time sink I face when developing InDesign C++ plug-ins is a recurring struggle with external dependencies. 
+
+InDesign is written in C++ and has dependencies on a host of external code bodies: Boost, OpenSSL, zlib, icu…
+
+Each time Adobe updates InDesign, my plug-ins need to be recompiled using the correct InDesign SDK for the new version of InDesign. That used to happen every two years, then every year, and now it has started happening multiple times per year.
+
+And often, at the same time, InDesign's own dependencies change. For example, recently the InDesign team quietly switched from Boost 1.65 to Boost 1.72. The unfortunate consequence was that any plug-ins that rely on Boost also need to make that dependency change and that can force a trip through 'dependency hell'. 
+
+Updating a plugin involves not just compiling against an updated InDesign SDK but also discovering and updating all these additional dependencies to carefully match any dependency changes in InDesign. And that is a major time-sink.
+
+## Connectivity
+
+Another recurring concern is connectivity. We often need to automate ‘across’ a network wire.
+
+Tightener, at the lower levels of functionality has no network capability, on purpose. 
+
+Instead it does offer the tools to easily add communication between multiple Tightener nodes on multiple computers.
+
+The necessary network communication layer can be added by setting up two Tightener-enabled gateway nodes that know how to interact over the network.
+
+These gateway nodes can be written in any language (e.g. Node/JS). 
+
