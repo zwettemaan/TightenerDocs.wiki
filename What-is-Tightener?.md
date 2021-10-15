@@ -34,6 +34,8 @@ All you need is a standard C++ 11 compiler with the Standard C++ library.
 
 Tightener can be integrated into any environment that offers C or C++ bindings. This includes Adobe Creative Cloud applications, QuarkXPress,...
 
+The target audience for this project is wide: on one extreme of the scale, I want to help creative people with limited developer experience write scripts for automating their apps, at the other extreme, I want to make it easy for seasoned developers to integrate a web server with InDesign Server.
+
 # Why Tightener
 
 Tightener came about because I wanted to solve a number of glaring issues in Adobe's strategy for automating its Creative Cloud apps.
