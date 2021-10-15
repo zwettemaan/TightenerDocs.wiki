@@ -96,15 +96,19 @@ Slashes at the start and finish are optional, multiple consecutive slashes are e
 
 Each segment addresses a level within the entity–attribute–value model.
 
-A segment can be a positive integer, for addressing array-like entities.
+1) A segment can be a positive integer, for addressing array-like entities.
 
-A segment can be a string, for addressing associative-array-like entities. If the string needs to contain slashes, you need to escape it with a backslash. E.g. if the attribute is `a/b` you might encode the segment as `/a\/b/`. In a JavaScript string literal you would need to escape the escape - e.g. `var selector = "/a\\/b/";`
+2) A segment can be a string, for addressing associative-array-like entities. If the attribute name itself contains slashes, you need to escape it with a backslash. 
 
-A segment can contain a quantity selector, followed by a RegExp for matching zero or more entity names. 
+E.g. if the attribute name is `a/b` you might encode the segment as `/a\/b/`. Note that in a JavaScript string literal you would need to escape the escape - e.g. `var selector = "/a\\/b/";`
 
-Regular expressions are prefixed with a quantity selector, which starts with one of the characters `!`, `*`, `?`, `+` or `{`. 
+3) A segment can contain a quantity selector, followed by a RegExp, for matching zero or more nested entities.
 
-Quantity selectors are NOT part of the RegExp. Apart from the `!`, they do look similar to how RegExp work, to help remembering which one to pick:
+Regular expression segments are prefixed with a quantity selector, which starts with one of the characters `!`, `*`, `?`, `+` or `{`. 
+
+Quantity selectors are NOT part of the RegExp. 
+
+Apart from the `!`, they do look similar to how RegExp work, this to help memorizing which one to pick:
 ```
 ! -> exactly 1 time
 ? -> 0 or 1 time
@@ -148,9 +152,10 @@ Sample selectors and their values:
 ```
     name              –>   "Adobe InDesign 2021"
     /name/            –>   "Adobe InDesign 2021"
-    documents/0/name` ->   "Untitled-1"
+    documents/0/name  ->   "Untitled-1"
     !d.*/![0-9]+/name ->   [ "Untitled-1", "Untitled-2" ]
     !d.*/+.+/name     ->   [ "Untitled-1", "Untitled-2", "Text Frame 1"... ]
+```
 
 Unpacking this:
 
