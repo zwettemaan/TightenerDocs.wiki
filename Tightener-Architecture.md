@@ -86,7 +86,9 @@ For example, the InDesign DOM presents itself as a DOM Service embedded in the I
 
 ## DOM Selectors
 
-The Tightener API uses a construct called a _selector_ to query data inside a DOM.
+The Tightener API uses a construct called a _selector_ to query data inside a DOM. 
+
+DOM Selectors are somewhat similar to XPath for XML.
 
 Selectors are meant to offer similar functionality to what is offered by _collections_ in InDesign ExtendScript: they allow getting or setting many properties on many objects with a single command or query.
 
