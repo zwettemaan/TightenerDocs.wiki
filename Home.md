@@ -1,1 +1,3 @@
-[What is Tightener?](https://github.com/zwettemaan/TightenerDocs/wiki/What-is-Tightener%3F)
+[What is Tightener?](What-is-Tightener%3F)
+
+[Tightener Architecture](Tightener-Architecture)
