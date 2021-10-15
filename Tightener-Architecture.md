@@ -145,12 +145,12 @@ Mock example ('...' means: '...and so on').
 ```
 
 Sample selectors and their values:
-
-    `name` –> `"Adobe InDesign 2021"`
-    `/name/` –> `"Adobe InDesign 2021"`
-    `documents/0/name` -> `"Untitled-1"`
-    `!d.*/![0-9]+/name` -> `[ "Untitled-1", "Untitled-2" ]`
-    `!d.*/+.+/name` -> `[ "Untitled-1", "Untitled-2", "Text Frame 1"... ]`
+```
+    name              –>   "Adobe InDesign 2021"
+    /name/            –>   "Adobe InDesign 2021"
+    documents/0/name` ->   "Untitled-1"
+    !d.*/![0-9]+/name ->   [ "Untitled-1", "Untitled-2" ]
+    !d.*/+.+/name     ->   [ "Untitled-1", "Untitled-2", "Text Frame 1"... ]
 
 Unpacking this:
 
