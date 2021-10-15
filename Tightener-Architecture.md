@@ -8,6 +8,8 @@ For the Tightener project I've borrowed ideas from Adobe Bridge, AppleEvents, No
 
 Tightener is written in plain C++ 11, and has no external dependencies. It can be compiled into standalone apps and into plug-ins.
 
+[[https://github.com/zwettemaan/TightenerDocs/blob/main/TightenerConcept.pdf]]
+
 ## Nodes
 
 Each application, process, or plugin which embeds the Tightener API is called a _node_. 
