@@ -98,7 +98,7 @@ Each segment addresses a level within the entity–attribute–value model.
 
 A segment can be a positive integer, for addressing array-like entities.
 
-A segment can be a string, for addressing associative-array-like entities
+A segment can be a string, for addressing associative-array-like entities. If the string needs to contain slashes, you need to escape it with a backslash. E.g. if the attribute is `a/b` you might encode the segment as `/a\/b/`. In a JavaScript string literal you would need to escape the escape - e.g. `var selector = "/a\\/b/";`
 
 A segment can contain a quantity selector, followed by a RegExp for matching zero or more entity names. 
 
