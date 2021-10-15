@@ -164,3 +164,29 @@ Unpacking this:
 `!d.*`: `!` = exactly one time; `d.*` = a letter 'd' followed by zero or more characters. This matches the 'documents' attribute name.
 
 `+.+`: `+` = 1 or more times. This will match multiple nested levels inside the structure. `.+` = one or more characters. This example matches `documents/0/name`, `documents/0/pageItems/0/name`...
+
+### FileSystem DOM Service
+
+Mainly to help me test, I've added a FileSystem DOM service to Tightener. 
+
+This offers an entity–attribute–value model on top of the computer's file system.
+
+A FileSystem DOM node looks like:
+```
+{
+  "name": "<file name>",
+  "path": "<file path>",
+  "isDir": <true/false>,
+  "isFile": <true/false>,
+  "isPipe": <true/false>,
+  "fileSize": <file size>,
+  "fileList": [
+     "<file name>",
+     "<file name>",
+     ...
+  ],
+  "contents": "file contents"
+}
+```
+
+The FileSystem DOM Service is part of a node I use for testing bidirectional communication between the _Coordinator_ and an external node.
