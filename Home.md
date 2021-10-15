@@ -1,1 +1,1 @@
-Welcome to the TightenerDocs wiki!
+[What is Tightener](https://github.com/zwettemaan/TightenerDocs/wiki/Tightener-Docs)
