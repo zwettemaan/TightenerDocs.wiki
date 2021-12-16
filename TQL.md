@@ -1,4 +1,4 @@
-Embedded inside of Tightener is a little language, TQL (Tickle).
+Embedded inside of Tightener is a little language, TQL (Tightener Query Language), pronounced 'Tickle'.
 
 TQL is loosely based on JavaScript, but greatly simplified. It has objects and functions, but it has no concept of prototypes. There is a form of inheritance at the object-level. 
 
