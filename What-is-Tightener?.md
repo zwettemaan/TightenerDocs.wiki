@@ -1,3 +1,11 @@
+# YouTube videos:
+
+https://www.youtube.com/playlist?list=PLuW3sE8aHqZa_9BBRIDKAUnLH65JZ-PRC
+
+# Blog:
+
+https://coppieters.nz/?p=525
+
 # What is Tightener?
 
 Tightener is 'automation glue'. 
