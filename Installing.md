@@ -6,6 +6,9 @@ The .zip archive works on Mac, Linux and Windows 10
 
 Decompress the archive and put the contents in a convenient location (e.g. in your home directory).
 
+The installation process described below will NOT install any plug-ins (e.g. for InDesign). These are installed 
+separately, after we've configured Tightener.
+
 ## Mac
 
 Double-click the `install.command` script.
