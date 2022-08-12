@@ -2,4 +2,4 @@
 
 [Tightener Architecture](Tightener-Architecture)
 
-[Tightener Architecture](Tightener-Architecture)
+[Tightener Documentation](Tightener-Docs)
