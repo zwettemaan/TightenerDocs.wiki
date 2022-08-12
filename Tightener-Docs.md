@@ -4,8 +4,8 @@
 
 [Cookbook](Cookbook)
 
-[The Config File](The Config File)
+[The_Config_File](The Config File)
 
-[Targets]
+[Targets](Targets)
 
 [Roadmap](Roadmap)
