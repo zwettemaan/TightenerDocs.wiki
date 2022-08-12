@@ -1,10 +1,10 @@
 # Tightener Documentation
 
-[Installing](Installing)
+[Installing/Removing](Installing_Removing)
 
 [Cookbook](Cookbook)
 
-[The_Config_File](The Config File)
+[The Config File](The_Config_File)
 
 [Targets](Targets)
 
