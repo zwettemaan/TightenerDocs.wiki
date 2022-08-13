@@ -1,15 +1,29 @@
 # Tightener Documentation
 
+## Installing
+
 [Installing](Installing)
+
+## Removing
 
 [Removing](Removing)
 
+## Configuring
+
 [Configuring](Configuring)
+
+## Cookbook
 
 [Cookbook](Cookbook)
 
-[The Config File](The-Config-File)
+## Config File
+
+[Config File](Config-File)
+
+## Targets
 
 [Targets](Targets)
+
+## Roadmap
 
 [Roadmap](Roadmap)
