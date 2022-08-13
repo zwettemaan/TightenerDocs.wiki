@@ -10,8 +10,8 @@
 
 ## Configuring
 
-[Configuring](Configuring)    
-[config.ini](config-ini)
+[Quick and Dirty Config](Configuring)    
+[The config.ini file](config-ini)
 
 ## Cookbook
 
