@@ -17,10 +17,6 @@
 
 [Cookbook](Cookbook)
 
-## Config File
-
-[Config File](Config-File)
-
 ## Targets
 
 [Targets](Targets)
