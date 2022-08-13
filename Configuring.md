@@ -1,6 +1,6 @@
 # Configuring
 
-After installing Tightener, you need to first configure it.
+After installing Tightener, you first need to configure it.
 
 You'll find that most of the action around Tightener is on a command line in a Terminal or CMD console window.
 
