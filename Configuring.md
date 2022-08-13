@@ -1,0 +1,91 @@
+# Configuring
+
+After installing Tightener, you need to first configure it.
+
+You'll find that most of the action around Tightener is on a command line in a Terminal or CMD console window.
+
+## Preamble
+
+### Monolithic config.ini
+
+Tightener is driven by a monolithic `config.ini` file.
+
+- Windows: `%APPDATA%\net.tightener\SysConfig\config.ini` 
+- Mac: `~/Library/Application Support/net.tightener/SysConfig/config.ini`
+- Linux: `~/.net.tightener/net.tightener/SysConfig/config.ini` 
+
+### Sharing a config.ini
+
+You can install Tightener on multiple networked computers, and use Tightener to handle the interactions between multi-computer systems, creating a Tightener 'swarm'.
+
+It is not required, but it will often make sense to use the same `config.ini` file on all nodes involved in the Tightener swarm. 
+
+If you want to have a centrally maintained `config.ini` you could use some file server or something like DropBox, OneDrive, NextCloud... to distribute the shared config.ini amongst the computers involved.
+
+### config.ini Cascading Defaults
+
+A Tightener config.ini is a cascade of default values.
+
+You would set global defaults, then override some of these values for specific environments (e.g. Mac vs. Win vs Lin), then override some of these values for specific nodes (e.g. node-specific settings)...
+
+The idea is that you set the global default to what most nodes in the swarm will need, and then override only particular settings on nodes that deviate from the most common value.
+
+## Verify Environment
+
+First, open a new command line or Terminal window, and type:
+
+```
+cd "${TIGHTENER_RELEASE_ROOT}"
+```
+or
+```
+CD "%TIGHTENER_RELEASE_ROOT%"
+```
+
+This should take you into the Tightener directory. If it does not, you need to verify the installation.
+
+## Configure your text editor
+
+Tightener assumes by default that you have Sublime Text 3 installed - that's what I have. 
+
+That assumption is nearly certainly wrong, and before anything else, you need to tell Tightener what your favorite text editor is.
+
+You need a text editor that can be invoked from the command line. There are lots of options; to name a few: Sublime Text 3, Visual Studio Code, BBEdit, TextMate, Notepad++, Notepad... should all work fine. 
+
+You need to figure out how to call your text editor from the command line. Once you know, you can configure Tightener.
+
+For Mac, amend the file:
+```
+${TIGHTENER_RELEASE_ROOT}Config/editFileMacConfigured
+```
+
+For Linux, amend the file:
+```
+${TIGHTENER_RELEASE_ROOT}Config/editFileLinuxConfigured
+```
+
+For Windows, amend the file:
+```
+%TIGHTENER_RELEASE_ROOT%Config\editFileConfigured.bat
+```
+
+## Initialize config.ini
+
+To initialize a new config, you can issue the command
+
+```
+copyConfig
+```
+
+This command will copy a template `config.ini` from `.../Config/config.ini` to the correct location
+
+## Modifying config.ini
+
+To edit your config, you can issue the command
+
+```
+editConfig
+```
+
+This command will copy a template `config.ini` from `.../Config/config.ini` to the correct location
+
