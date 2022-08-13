@@ -13,7 +13,7 @@ separately, after we've configured Tightener.
 
 ## Mac
 
-Right-click the `install.command` script. The Mac will complain about unidentified developers. Click the _Open_ button.
+Right-click the `install.command` script. The Mac might complain about unidentified developers. Click the _Open_ button.
 
 Tightener will add some settings to your `~/.zshenv` and `~/.profile` files.
 
