@@ -1,10 +1,14 @@
-# Configuring
+# Quick and Dirty Config
 
 After [installing](Installing) Tightener, you first need to configure it.
 
 You'll find that most of the action around Tightener is on a command line in a Terminal or CMD console window.
 
-## Quick and dirty
+Start a command line window and run
+
+```
+editConfig
+```
 
 All we need to configure for an initial whirlwind tour is the location of your copy of InDesign.
 
