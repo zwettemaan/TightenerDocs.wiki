@@ -2,6 +2,8 @@
 
 First, download the latest Tightener release as a .zip archive from 
 
+https://github.com/zwettemaan/TightenerDocs/tree/main/Releases
+
 The .zip archive works on Mac, Linux and Windows 10 or higher.
 
 Decompress the archive and put the contents in a convenient location (e.g. in your home directory).
