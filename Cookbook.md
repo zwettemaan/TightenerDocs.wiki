@@ -108,17 +108,17 @@ The `main` coordinator is the only coordinator that is enabled to launch other c
 
 Any other coordinators can only launch the main coordinator (if it is not running yet). They can also send messages to `main`, which can then forward messages as needed. `main` is the hub for messaging.
 
-So, `scriptrunner` starts, notices `main` is not running. It will launch `main`. 
+1. So, `scriptrunner` starts, notices `main` is not running. It will launch `main`. 
 
-Once `main` is up and running, `scriptrunner` sends `hello.tql` to main and tells it that this script needs to go to `reflector`.
+2. Once `main` is up and running, `scriptrunner` sends `hello.tql` to main and tells it that this script needs to go to `reflector`.
 
-`main` knows how to launch `reflector`. Once `reflector` is up and running, `main` sends the script to `reflector`
+3. `main` knows how to launch `reflector`. Once `reflector` is up and running, `main` sends the script to `reflector`
 
-`reflector` replies, and sends its reply for `scriptrunner` to `main`.
+4. `reflector` replies, and sends its reply for `scriptrunner` to `main`.
 
-`main` then forwards the reply to `scriptrunner`.
+5. `main` then forwards the reply to `scriptrunner`.
 
-Finally, `scriptrunner` displays the result and quits.
+6. Finally, `scriptrunner` displays the result and quits.
 
 Type
 
