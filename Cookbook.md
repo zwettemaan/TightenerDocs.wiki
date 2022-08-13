@@ -10,7 +10,11 @@ Once you have [installed](Installing) and [configured](Configuring) Tightener, w
 
 We'll gradually explore our Tightener swarm. 
 
-The first member of the swarm is called `scriptrunner`. This is a local Tightener instance whose sole purpose is to run TQL (Tightener Query Language) scripts from the command line.
+On Mac and Linux we'll be running the commands from a Terminal window.
+
+The first member of the swarm is called `scriptrunner`. 
+
+This is a local Tightener instance whose sole purpose is to run TQL (Tightener Query Language) scripts from the command line.
 
 Run the command (yes, with an underscore between `cd` and `samples`)
 ```
@@ -142,5 +146,99 @@ It does not kill apps like InDesign who embed Tightener as a plugin.
 
 If you are using InDesign or Xojo or any other tool that embeds Tightener as a plug-in, you need to quit and restart after `config.ini` has been changed.
 
+## Interacting with InDesign
 
+Tightener allows you to interact with many nodes - including multiple InDesign nodes if desired.
 
+For example, a controlling Tightener TQL script could coordinate a bunch of local or remote InDesign Server nodes and coordinate all of them.
+
+We'll start small and start with a local InDesign interaction.
+
+When configuring Tightener, we defined some InDesign settings. 
+
+Tightener does not need to have a single, preferred InDesign target, but for the sake of this cookbook, having a default InDesign target that can be referred to as `indesign` makes things easier to explain. 
+
+The default config is set up to target one local copy of InDesign by way of a simple string `indesign`.
+
+I'll assume you've set up the config to target the 2022 desktop version of InDesign for your platform (Mac or Windows).
+
+### Installing the plug-in
+
+On Windows, you need to use a CMD window with elevated privileges - go to the Start button, type 'CMD', right-click the 'Command Prompt' option and select 'Run as administrator'.
+
+Alternatively, you can make the permissions on the InDesign _Plug-Ins_ folder less strict. 
+
+On my development machines, I loosen the permissions on _Plug-Ins_ to allow regular users to have all normal permissions.
+
+To install the Tightener plug-in you need to run the following command:
+
+```
+idPluginInstall
+```
+
+On Mac you might be asked for your password - this is because the `idPluginInstall` script uses `sudo` to get permissions to write to the InDesign _Plug-Ins_ folder.
+
+`idPluginInstall` will remove any older version of the Tightener plug-in before installing the current plug-in.
+
+Later on, when desired, removing the plug-in is achieved with
+
+```
+idPluginRemove
+```
+
+### Launching InDesign
+
+The default config.ini is set up in such a way that the `main` coordinator is _not_ able to launch InDesign.
+
+All it is able to do is to launch the 'normal' Tightener coordinators - `scriptrunner`, `reflector`, `console`...
+
+Once the InDesign plug-in is installed, we can launch the target version of InDesign with
+
+```
+idLaunch
+```
+
+It is recommended you use this command on the command line rather than double-clicking the InDesign icon, especially if your computer has multiple copies of InDesign installed. 
+
+By using `idLaunch` we can be relatively sure that the correct version of InDesign will launch.
+
+### Interacting with InDesign
+
+Now that InDesign is running, we can run the same `hello.tql` script with it:
+
+```
+cd_samples
+rrt indesign hello.tql
+```
+The result looks no different than before, but this time we've communicated from
+```
+scriptrunner -> main -> indesign -> main -> scriptrunner
+```
+
+We can also run InDesign-specific scripts. Run
+
+```
+cd_samples
+rrt indesign getInDesignAppName.tql
+```
+
+and the return value should be 
+
+```
+Adobe InDesign
+```
+
+which is the value of `app.name` in the InDesign DOM.
+
+### Running ExtendScript
+
+There is also a command `rre` - Run Remote ExtendScript. This works almost the same as `rre` but instead it takes an ExtendScript rather than a TQL script.
+
+`idMakePDF.jsx` is a simple-minded script that makes a PDF file.
+
+```
+cd_samples
+rre indesign idMakePDF.jsx
+```
+
+In this case, `indesign` refers to our local copy of InDesign, but it would be just as easy to edit the config.ini and have `indesign` refer to a copy of InDesign Server on some remote server - the script can be run in exactly the same way.
