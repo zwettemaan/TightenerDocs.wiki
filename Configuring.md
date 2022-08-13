@@ -135,11 +135,22 @@ Leading and trailing spaces in values are ignored. If you want to add such space
 
 ```
 [placeholders]
-A=  B
-C=  "  B  "
+A =  B
+C  =  "  B  "
 ```
 
 `A` becomes `"B"` and `C` becomes `"  B  "`
+
+### Section names and entry names are case-sensitive
+
+For example, this
+
+```
+[config]
+LOGLEVEL=2
+```
+
+will NOT set the log level to 2 - the correct entry name is `logLevel`
 
 ### The global [config] section
 
