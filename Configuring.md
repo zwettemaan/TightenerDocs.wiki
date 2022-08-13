@@ -95,6 +95,10 @@ The Tightener `config.ini` will look familiar, like any `.ini` file.
 
 However, there is more to them than meets the eye.
 
+### Comments can be added
+
+A `config.ini` can have comment lines. These are lines that start with a pound sign `#`
+
 ### Sections can be split
 
 Section names appear in square brackets, e.g. `[placeholders]`.
@@ -124,3 +128,28 @@ A=B
 C="D"
 ```
 `A` becomes `"B"` and `C` becomes `"D"`
+
+### Leading and trailing spaces are ignored
+
+Leading and trailing spaces in values are ignored. If you want to add such spaces, you need to quote the value.
+
+[placeholders]
+A=  B
+C=  "  B  "
+```
+`A` becomes `"B"` and `C` becomes `"  B  "`
+
+### The global [config] section
+
+The `[config]` section sets the global defaults. These are the values used by all nodes in the Tightener swarm on this computer _unless_ the value is overridden by a more specific setting in another section.
+
+For example,
+
+```
+[config]
+...
+logLevel = 0
+...
+```
+
+sets the `logLevel` to 0 for all nodes in the swarm, _except_ for those nodes that have their own `logLevel` setting.
