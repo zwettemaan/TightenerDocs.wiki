@@ -26,65 +26,6 @@ You would set global defaults, then override some of these values for specific e
 
 The idea is that you set the global default to what most nodes in the swarm will need, and then override only particular settings on nodes that deviate from the most common value.
 
-## Verify Environment
-
-First, open a new command line or Terminal window, and type:
-
-```
-cd "${TIGHTENER_RELEASE_ROOT}"
-```
-or
-```
-CD "%TIGHTENER_RELEASE_ROOT%"
-```
-
-This should take you into the Tightener directory. If it does not, you need to verify the installation.
-
-## Configure your text editor
-
-Tightener assumes by default that you have Sublime Text 3 installed - that's what I have. 
-
-That assumption is nearly certainly wrong, and before anything else, you need to tell Tightener what your favorite text editor is.
-
-You need a text editor that can be invoked from the command line. There are lots of options; to name a few: Sublime Text 3, Visual Studio Code, BBEdit, TextMate, Notepad++, Notepad... should all work fine. 
-
-You need to figure out how to call your text editor from the command line. Once you know, you can configure Tightener.
-
-For Mac, amend the file:
-```
-${TIGHTENER_RELEASE_ROOT}Config/editFileMacConfigured
-```
-
-For Linux, amend the file:
-```
-${TIGHTENER_RELEASE_ROOT}Config/editFileLinuxConfigured
-```
-
-For Windows, amend the file:
-```
-%TIGHTENER_RELEASE_ROOT%Config\editFileConfigured.bat
-```
-
-## Initialize config.ini
-
-To initialize a new config, you can issue the command
-
-```
-copyConfig
-```
-
-This command will copy a template `config.ini` from `.../Config/config.ini` to the correct location
-
-## Modifying config.ini
-
-To edit your config, you can issue the command
-
-```
-editConfig
-```
-
-This command will copy a template `config.ini` from `.../Config/config.ini` to the correct location
-
 ## Understanding the config.ini
 
 The Tightener `config.ini` will look familiar, like any `.ini` file.
