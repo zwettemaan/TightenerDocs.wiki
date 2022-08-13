@@ -1,3 +1,5 @@
+scriptArgs: pass command line arguments from `rre` or `rrt` into scripts
+
 Make `var` and `let` work like JavaScript (e.g. scan whole scope and subscopes before running).
 
 `do{}while(cond);`
