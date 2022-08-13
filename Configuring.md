@@ -20,7 +20,7 @@ You can install Tightener on multiple networked computers, and use Tightener to 
 
 It is not required, but it will often make sense to use the same `config.ini` file on all nodes involved in the Tightener swarm. 
 
-If you want to have a centrally maintained `config.ini` you could use some file server or something like DropBox, OneDrive, NextCloud... to distribute the shared config.ini amongst the computers involved.
+If you want to have a centrally maintained `config.ini` you could use some file server or something like DropBox, OneDrive, NextCloud... to distribute and auto-update the shared config.ini amongst the computers involved.
 
 ### config.ini Cascading Defaults
 
