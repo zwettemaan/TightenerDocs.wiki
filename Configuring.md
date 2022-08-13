@@ -4,6 +4,41 @@ After [installing](Installing) Tightener, you first need to configure it.
 
 You'll find that most of the action around Tightener is on a command line in a Terminal or CMD console window.
 
+## Quick and dirty
+
+All we need to configure for an initial whirlwind tour is the location of your copy of InDesign.
+
+Scroll down until you see the following entries
+
+```
+[placeholders]
+INDESIGN_VERSION=...
+INDESIGN_SDK_VERSION=...
+INDESIGN_COORDINATOR_SUFFIX=...
+INDESIGN_SERVER_CONFIGURATION=...
+INDESIGN_SERVER_PORT=...
+```
+
+Adjust these as needed, e.g. (for InDesign 2022 on the desktop):
+
+```
+INDESIGN_VERSION = 2022
+INDESIGN_SDK_VERSION = 17.0
+INDESIGN_COORDINATOR_SUFFIX = "${INDESIGN_DESKTOP_SUFFIX}"
+```
+
+or (for InDesign Server 2022):
+
+```
+INDESIGN_VERSION = 2022
+INDESIGN_SDK_VERSION = 17.0
+INDESIGN_COORDINATOR_SUFFIX = "${INDESIGN_SERVER_SUFFIX}"
+INDESIGN_SERVER_CONFIGURATION = configuration
+INDESIGN_SERVER_PORT = noport
+```
+
+If you're not using InDesign Server on this computer, you can ignore `INDESIGN_SERVER_CONFIGURATION` and `INDESIGN_SERVER_PORT`.
+
 ## Preamble
 
 ### Monolithic config.ini
