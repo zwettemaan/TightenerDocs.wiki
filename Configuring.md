@@ -166,3 +166,53 @@ logLevel = 0
 ```
 
 sets the `logLevel` to 0 for all nodes in the swarm, _except_ for those nodes that have their own `logLevel` setting.
+
+### Coordinator sections
+
+Individual coordinator nodes are identified by a reverse domain name (RDN) - e.g. `net.tightener.coordinator.main`. 
+
+Coordinator-specific sections can be added. They have the prefix `config.` followed by either a coordinator RDN or a wildcard expression to match a coordinator RDN.
+
+For example, a section like
+```
+[config.net.tightener.coordinator.indesign*]
+```
+will match all kinds of InDesign coordinators - `net.tightener.coordinator.indesign.16.2`, `net.tightener.coordinator.indesign.17.0`, `net.tightener.coordinator.indesignserver.17.0.configuration_noport`...
+
+If a particular coordinator matches more than one section (e.g. it might match a wildcard section name as well as a fully qualified section name) then the sections are all taken into account. 
+
+The less specific section will be interpreted first, and then overridden by the more specific section. 
+
+### Platform-specific entries
+
+Individual entries within the sections can be made platform specific (`.mac`, `.windows`, `.linux`). 
+
+For example,
+```
+[config]
+A=B
+A.mac=X
+```
+will make `${A}` stand for `B`, _except_ on Macintosh, where `${A}` stands for `X`.
+
+### Node-specific entries
+
+Individual entries within the sections can be made node-specific. If your environment contains an environment variable `TIGHTENER_CONFIG_NODE_NAME` then that can be used to trigger node-specific entries.
+
+For example, if the computer's environment has
+```
+TIGHTENER_CONFIG_NODE_NAME=holly
+```
+
+and the config contains
+
+```
+[config]
+A=B
+A.mac=X
+A.holly=Y
+```
+will make `${A}` stand for `B`, _except_ on the computer whose environment `TIGHTENER_CONFIG_NODE_NAME` says it is `holly`, where `${A}` stands for `Y`.
+
+This is the case even if `holly` is a Macintosh. Node-specific entries take precedence over platform-specific entries.
+
