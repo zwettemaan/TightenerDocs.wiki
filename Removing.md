@@ -27,7 +27,7 @@ Review these files to make sure you're OK with those changes.
 
 In Explorer, navigate to the Tightener directory and double-click the `uninstall.bat` script.
 
-Tightener will revert the Windows user PATH and remove the Tighthener-specific environment variables from your user environment.
+Tightener will revert the Windows user `PATH` and remove the Tighthener-specific environment variables from your user environment.
 
 Two environment variables, `USER_PATH_SAVED_BY_TIGHTENER_UNINSTALLER` and `USER_PATH_SAVED_BY_TIGHTENER`, will remain. 
 
