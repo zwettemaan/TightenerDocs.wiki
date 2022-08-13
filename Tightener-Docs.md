@@ -1,6 +1,10 @@
 # Tightener Documentation
 
-[Installing/Removing](Installing-Removing)
+[Installing](Installing)
+
+[Removing](Removing)
+
+[Configuring](Configuring)
 
 [Cookbook](Cookbook)
 
