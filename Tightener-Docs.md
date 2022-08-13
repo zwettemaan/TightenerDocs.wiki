@@ -11,6 +11,7 @@
 ## Configuring
 
 [Configuring](Configuring)
+[config.ini](config-ini)
 
 ## Cookbook
 
