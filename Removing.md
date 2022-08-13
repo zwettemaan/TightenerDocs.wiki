@@ -29,11 +29,11 @@ In Explorer, navigate to the Tightener directory and double-click the `uninstall
 
 Tightener will revert the Windows user PATH and remove the Tighthener-specific environment variables from your user environment.
 
-Two environment variables `USER_PATH_SAVED_BY_TIGHTENER_UNINSTALLER` and `USER_PATH_SAVED_BY_TIGHTENER` will remain. 
+Two environment variables, `USER_PATH_SAVED_BY_TIGHTENER_UNINSTALLER` and `USER_PATH_SAVED_BY_TIGHTENER`, will remain. 
 
 These are 'just in case' variables that have been saved by the installer and uninstaller.
 
-If all is well, you can manually remove them.
+If all is well, you don't need them and you can manually remove them.
 
 Review these changes to make sure you're OK with them.
 
