@@ -109,10 +109,15 @@ For large sections, this allows us to move important entries to the front of the
 
 ### Placeholders can refer to other placeholders
 
-The `[placeholders]` section is used to define placeholders. Any placeholder can refer to other placeholders, and placeholders do not need to be in any particular order. Something like
+The `[placeholders]` section is used to define placeholders. 
+
+You can add your own placeholders as desired.
+
+Any placeholder can refer to other placeholders, and placeholders do not need to be in any particular order. Something like
 
 ```
 [placeholders]
+MY_OWN_PLACEHOLDER=test test
 A=${B}
 B=Test
 ```
