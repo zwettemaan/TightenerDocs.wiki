@@ -139,7 +139,7 @@ A =  B
 C  =  "  B  "
 ```
 
-`${A}` stands for `B` and `${C}` stands for `  B  `
+`${A}` stands for `B` and `${C}` stands for `&nbsp;nbsp;B&nbsp;&nbsp;`
 
 ### Section names and entry names are case-sensitive
 
