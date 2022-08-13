@@ -133,10 +133,12 @@ C="D"
 
 Leading and trailing spaces in values are ignored. If you want to add such spaces, you need to quote the value.
 
+```
 [placeholders]
 A=  B
 C=  "  B  "
 ```
+
 `A` becomes `"B"` and `C` becomes `"  B  "`
 
 ### The global [config] section
