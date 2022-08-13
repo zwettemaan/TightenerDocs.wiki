@@ -24,7 +24,7 @@ If you want to have a centrally maintained `config.ini` you could use some file 
 
 ### config.ini Cascading Defaults
 
-A Tightener config.ini is a cascade of default values.
+A Tightener `config.ini` is a cascade of default values.
 
 You would set global defaults, then override some of these values for specific environments (e.g. Mac vs. Win vs Lin), then override some of these values for specific nodes (e.g. node-specific settings)...
 
