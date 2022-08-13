@@ -89,3 +89,38 @@ editConfig
 
 This command will copy a template `config.ini` from `.../Config/config.ini` to the correct location
 
+## Understanding the config.ini
+
+The Tightener `config.ini` will look familiar, like any `.ini` file.
+
+However, there is more to them than meets the eye.
+
+### Sections can be split
+
+Section names appear in square brackets, e.g. `[placeholders]`.
+
+Sections can be split into multiple segments - you might find the same section name more than once. Tightener will collate all these separate section segments into a single whole. 
+
+For large sections, this allows us to move important entries to the front of the file, and less important entries to the end of the file, without fear of 'breaking up' the section.
+
+### Placeholders can refer to other placeholders
+
+The `[placeholders]` section is used to define placeholders. Any placeholder can refer to other placeholders, and placeholders do not need to be in any particular order. Something like
+
+```
+[placeholders]
+A=${B}
+B=Test
+```
+is valid: `A` can refer to `B` even though `B` is defined later on.
+
+### Placeholder values do not need to be quoted
+
+It's OK to leave off the double quotes around placeholder values if there is no room for confusion - e.g.
+
+```
+[placeholders]
+A=B
+C="D"
+```
+`A` becomes `"B"` and `C` becomes `"D"`
