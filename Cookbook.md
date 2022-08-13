@@ -232,7 +232,7 @@ which is the value of `app.name` in the InDesign DOM.
 
 ### Running ExtendScript
 
-There is also a command `rre` - Run Remote ExtendScript. This works almost the same as `rre` but instead it takes an ExtendScript rather than a TQL script.
+There is also a command `rre` - Run Remote ExtendScript. This works almost the same as `rrt` but instead it takes an ExtendScript rather than a TQL script.
 
 `idMakePDF.jsx` is a simple-minded script that makes a PDF file.
 
