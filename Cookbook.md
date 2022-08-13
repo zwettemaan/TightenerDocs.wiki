@@ -114,11 +114,11 @@ Any other coordinators can only launch the main coordinator (if it is not runnin
 
 3. `main` knows how to launch `reflector`. Once `reflector` is up and running, `main` sends the script to `reflector`
 
-4. `reflector` replies, and sends its reply for `scriptrunner` to `main`.
+4. `reflector` runs and calls `stdOut()`. `stdOut()` will send output data back to the originator (`scriptrunner). `reflector` will send this data destined for `scriptrunner` to `main`.
 
-5. `main` then forwards the reply to `scriptrunner`.
+5. `main` then forwards the data to `scriptrunner`.
 
-6. Finally, `scriptrunner` displays the result and quits.
+6. Finally, `scriptrunner` displays the `stdOut()` info and quits.
 
 Type
 
