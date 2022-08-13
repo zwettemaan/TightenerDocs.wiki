@@ -127,7 +127,7 @@ It's OK to leave off the double quotes around placeholder values if there is no 
 A=B
 C="D"
 ```
-`A` becomes `"B"` and `C` becomes `"D"`
+`${A}` stands for `B` and `${C}` stands for `D`
 
 ### Leading and trailing spaces are ignored
 
@@ -139,7 +139,7 @@ A =  B
 C  =  "  B  "
 ```
 
-`A` becomes `"B"` and `C` becomes `"  B  "`
+`${A}` stands for `B` and `${C}` stands for `  B  `
 
 ### Section names and entry names are case-sensitive
 
