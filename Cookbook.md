@@ -72,24 +72,24 @@ killApps
 whatIsRunning
 ```
 
-This kills any Tightener nodes you might have running previously, then shows you what Tightener nodes are still running. There should not be any as we just killed them.
+This kills any Tightener nodes you might have running previously, then shows you what Tightener nodes are still running. There should not be any as the `killApps` we entered has just killed them.
 
 We'll now run the same `hello.tql` script but instead of using `scriptrunner` we'll send the script to the `reflector` and run it there.
+
+We now use the rrt command ('run remote tql'). `rrt` is like `rt` but we also provide a target coordinator to use. This coordinator could be local or remote, all depending how things are configured.
+
+Because `rrt` is also used with remote nodes, by default, `rrt` will wait for 10 seconds before terminating. 
+
+In this example we don't need it to wait that long and we'll override the default wait from 10 seconds down to 1000 milliseconds - that's what the 1000 you see below is about.
 
 ```
 cd_samples
 rrt reflector hello.tql 1000
 ```
 
-`rrt` is like `rt` but we also provide a target coordinator to use. 
-
-We also add an optional `1000` which is 1000 ms or 1 second. 
-
-Because `rrt` is also used with remote nodes, by default, `rrt` will wait for 10 seconds before terminating. 
-
-In this example we don't need it to wait that long, hence the `1000`.
-
 The result seems the same as with `rt`. But behind the screens a lot more has happened.
+
+<img src="https://github.com/zwettemaan/TightenerDocs/wiki/images/three-node-swarm.png">
 
 We've now started up a swarm with three nodes: `scriptrunner`, `main` and `reflector`.
 
