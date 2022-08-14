@@ -325,6 +325,14 @@ The second reference in this example is a reference to a coordinator on `holly.r
 
 In other words, the string `indesign` in the URL `tgh://holly.rorohiko.com/indesign/main` will be resolved to a fully qualified RDN by `holly.rorohiko.com` using the `config.ini` file on holly. 
 
+Assuming the `gwConsole` is running on the Mac as well as on Linux, and `idLaunch` was used on `holly.rorohiko.com` to launch InDesign, we can now execute:
+
+```
+cd_samples
+rre indesign idMakePDF.jsx
+```
+
+on the Linux machine and this will execute the script on the Mac.
 Another example to show that we could also use different names to make it easier to distinguish things - e.g. the `config.ini` on the Linux machine says:
 
 ```
