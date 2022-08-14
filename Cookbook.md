@@ -93,36 +93,38 @@ The result seems the same as with `rt`. But behind the screens a lot more has ha
 
 We've now started up a swarm with three nodes: `scriptrunner`, `main` and `reflector`.
 
-We also triggered a chain of message transmissions:
+We also triggered a chain of data transfers:
 ```
 scriptrunner -> main -> reflector -> main -> scriptrunner
 ```
+
+Any Tightener computer can run a swarm of Tightener nodes, and that swarm is set up as a star network. 
+
+There can be many coordinators, including a special `main` coordinator, which is the hub at the center of the star.
 
 When we run `rrt`, we launch `scriptrunnner` and instruct it to send the script `hello.tql` to a coordinator identified as `reflector`. 
 
 `scriptrunner` will consult our `config.ini` to resolve the shorthand notation `reflector` into a full URL. 
 
-This expands to `tgh://localhost/net.tightener.coordinator.reflector/default` which is the fully qualified URL for our `reflector`.
+The shorthand `reflector` expands to `tgh://localhost/net.tightener.coordinator.reflector/default` which is the fully qualified URL for our `reflector` coordinator.
 
-`scriptrunner` is not meant to communicate directly with `reflector` - it has to ask for help.
+`scriptrunner` is not able to communicate directly with `reflector` - it has to ask the `main` coordinator for help.
 
-Any Tightener computer can run a swarm of Tightener nodes, and that swarm is set up as a star network. 
+The `main` coordinator is the only coordinator able to launch other coordinators as needed. 
 
-There can be many coordinators, plus a single `main` coordinator, in the center of the star.
+`main` can receive messages from any coordinator on the computer and can send messages to any coordinators on the computer.
 
-The `main` coordinator is the only coordinator that is enabled to launch other coordinators, and can send messages to other coordinators on the same computer.
+Other coordinators can only send messages to `main`. They can also launch `main` if it is not running yet. `main` is the hub for messaging.
 
-Any other coordinators can only launch the main coordinator (if it is not running yet). They can also send messages to `main`, which can then forward messages as needed. `main` is the hub for messaging.
-
-1. So, `scriptrunner` starts, notices `main` is not running. It will launch `main`. 
+1. So, `scriptrunner` starts, it needs to communicate with another coordinator and needs help. It notices `main` is not running. It will launch `main`. 
 
 2. Once `main` is up and running, `scriptrunner` sends `hello.tql` to main and tells it that this script needs to go to `reflector`.
 
 3. `main` knows how to launch `reflector`. Once `reflector` is up and running, `main` sends the script to `reflector`
 
-4. `reflector` runs the script which calls `stdOut()`. `stdOut()` will send output data back to the originator of the script (`scriptrunner`). `reflector` will send this data destined for `scriptrunner` to `main`.
+4. `reflector` runs the script. The script calls `stdOut()`. `stdOut()` will send output data back to the instigator of the script (`scriptrunner`). `reflector` send this data destined for `scriptrunner` to `main`, so `main` can forward it.
 
-5. `main` then forwards the data to `scriptrunner`.
+5. `main` then forwards the data from `stdOut()` to `scriptrunner`.
 
 6. Finally, `scriptrunner` displays the `stdOut()` info and quits.
 
@@ -132,7 +134,9 @@ Type
 whatIsRunning
 ```
 
-this will show you that there are two Tightener nodes still running in the background - `main` and `reflector`.
+this will now show you that there are two Tightener nodes still running in the background - `main` and `reflector`.
+
+`scriptrunner` has quit after it completed its task, but the other coordinators remain alive.
 
 Running `killApps` will quit those.
 
