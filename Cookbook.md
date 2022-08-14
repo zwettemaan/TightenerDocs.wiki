@@ -236,9 +236,13 @@ Adobe InDesign
 
 which is the value of `app.name` in the InDesign DOM.
 
+<img src="https://github.com/zwettemaan/TightenerDocs/wiki/images/local-indesign.png">
+
 ### Running ExtendScript
 
-There is also a command `rre` - Run Remote ExtendScript. This works almost the same as `rrt` but instead it takes an ExtendScript rather than a TQL script.
+There is also a command `rre` - Run Remote ExtendScript. 
+
+This works almost the same as `rrt` but instead it takes an ExtendScript rather than a TQL script.
 
 `idMakePDF.jsx` is a simple-minded script that makes a PDF file.
 
@@ -257,7 +261,15 @@ On a computer, multiple Tightener nodes communicate with one another by way of t
 
 The default main node is not network enabled.
 
-To enable networking, we can add a gateway node to the swarm. This gateway node does not need to be the main node, but having a main node that can also provide gateway functions makes things easier to manage.
+To enable networking, we could add a gateway node to the swarm. Such gateway node does not need to be the main node. It is also possible to use a main node which can do double-duty as a gateway. 
+
+The current version of Tightener comes with three options for the main coordinator: 
+
+- a local, non-gateway version (default) (`"${LOCAL_TIGHTENER_RELEASE}"`)
+- a gateway version with a command-line UI (`"${XOJO_CMDLINE_TIGHTENER_RELEASE}"`)
+- a gateway version with a graphical UI (`"${XOJO_UI_TIGHTENER_RELEASE}"`)
+
+The gateway versions were written in Xojo, using he XojoTightener.xojo_plugin plug-in. In the future, many more gateway options can become available - building a gateway coordinator from scratch is a good test-case for any new Tightener plug-ins or DLLs I create. 
 
 Edit the config file:
 
@@ -279,27 +291,33 @@ MAIN_APP = "${XOJO_CMDLINE_TIGHTENER_RELEASE}"
 
 This tells the swarm to use a different main node.
 
-Kill any background nodes
+To make sure all coordinators see the updated `config.ini`, we must kill any background nodes
 
 ```
 killApps
 ```
 
-Start the network-enabled main node so it can listen for remote connections. The command to launch it is
+If you have InDesign running, you also want to quit it.
+
+Now we'll start the network-enabled `main` coordinator so it can start listening for remote connections. 
+
+The command to launch it is
 
 ```
 gwConsole
 ```
 
-This command will take over the Terminal window - you will need to open a new Terminal window to continue working.
+This command will usurp your Terminal window, and you will need to open a new, additional Terminal window to continue working.
 
-Do this on all computers that need to be part of the extended Tightener swarm. 
+You must make this change on all computers that need to be part of the extended Tightener swarm.
 
 ## Configure Linux to run InDesign scripts
 
 If you have a Linux machine and a Mac or Windows machine with InDesign or InDesign Server, you can now run InDesign scripts from the Linux command line.
 
-On Linux, we can reconfigure the `config.ini` to use a remote Mac or Windows computer to run InDesign. 
+<img src="https://github.com/zwettemaan/TightenerDocs/wiki/images/remote-indesign.png">
+
+On Linux, we can now reconfigure the `config.ini` to use a remote Mac or Windows computer to run InDesign. 
 
 My Mac is registered under DNS name `holly.rorohiko.com` - I'll use that as an example to configure Linux.
 
@@ -331,6 +349,13 @@ The second reference in this example is a reference to a coordinator on `holly.r
 
 In other words, the string `indesign` in the URL `tgh://holly.rorohiko.com/indesign/main` will be resolved to a fully qualified RDN by `holly.rorohiko.com` using the `config.ini` file on holly. 
 
+Restart your `main` node:
+
+```
+killApps
+gwConsole
+```
+
 Assuming the `gwConsole` is running on the Mac as well as on Linux, and `idLaunch` was used on `holly.rorohiko.com` to launch InDesign, we can now execute:
 
 ```
@@ -339,6 +364,7 @@ rre indesign idMakePDF.jsx
 ```
 
 on the Linux machine and this will execute the script on the Mac.
+
 Another example to show that we could also use different names to make it easier to distinguish things - e.g. the `config.ini` on the Linux machine says:
 
 ```
@@ -357,7 +383,7 @@ localDesktopInDesign = net.tightener.coordinator.indesign.17.0
 ...
 ```
 
-Then we can run commands like
+Now we can run commands like
 
 ```
 rre inDesignOnHolly idMakePDF.jsx
