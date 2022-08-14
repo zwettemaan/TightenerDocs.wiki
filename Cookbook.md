@@ -242,3 +242,111 @@ rre indesign idMakePDF.jsx
 ```
 
 In this case, `indesign` refers to our local copy of InDesign, but it would be just as easy to edit the config.ini and have `indesign` refer to a copy of InDesign Server on some remote server - the script can be run in exactly the same way.
+
+## Enabling networking
+
+Tightener nodes are not network-enabled by default - a swarm of nodes can communicate as long as they are all running on the same computer.
+
+On a computer, multiple Tightener nodes communicate with one another by way of the main node, which sits in the center of a star network of nodes.
+
+The default main node is not network enabled.
+
+To enable networking, we can add a gateway node to the swarm. This gateway node does not need to be the main node, but having a main node that can also provide gateway functions makes things easier to manage.
+
+Edit the config file:
+
+```
+editConfig
+```
+
+Find the line that says
+
+```
+MAIN_APP = "${LOCAL_TIGHTENER_RELEASE}"
+```
+
+and change it to
+
+```
+MAIN_APP = "${XOJO_CMDLINE_TIGHTENER_RELEASE}"
+```
+
+This tells the swarm to use a different main node.
+
+Kill any background nodes
+
+```
+killApps
+```
+
+Start the network-enabled main node so it can listen for remote connections. The command to launch it is
+
+```
+gwConsole
+```
+
+This command will take over the Terminal window - you will need to open a new Terminal window to continue working.
+
+Do this on all computers that need to be part of the extended Tightener swarm. 
+
+## Configure Linux to run InDesign scripts
+
+If you have a Linux machine and a Mac or Windows machine with InDesign or InDesign Server, you can now run InDesign scripts from the Linux command line.
+
+On Linux, we can reconfigure the `config.ini` to use a remote Mac or Windows computer to run InDesign. 
+
+My Mac is registered under DNS name `holly.rorohiko.com` - I'll use that as an example to configure Linux.
+
+On Linux:
+```
+editConfig
+```
+
+Change the line that says
+
+```
+[urlMap]
+...
+indesign = tgh:///indesign/main
+...
+```
+
+into 
+
+```
+[urlMap]
+...
+indesign = tgh://holly.rorohiko.com/indesign/main
+...
+```
+This tells the Tightener swarm on Linux that the local URL shorthand `indesign` refers to the `indesign` coordinator on `holly.rorohiko.com`.
+
+The second reference in this example is a reference to a coordinator on `holly.rorohiko.com`.
+
+In other words, the string `indesign` in the URL `tgh://holly.rorohiko.com/indesign/main` will be resolved to a fully qualified RDN by `holly.rorohiko.com` using the `config.ini` file on holly. 
+
+Another example to show that we could also use different names to make it easier to distinguish things - e.g. the `config.ini` on the Linux machine says:
+
+```
+[urlMap]
+...
+inDesignOnHolly = tgh://holly.rorohiko.com/localDesktopInDesign/main
+...
+```
+
+and then `holly.rorohiko.com` has its own `config.ini` that says
+
+```
+[coordinatorMap]
+...
+localDesktopInDesign = net.tightener.coordinator.indesign.17.0
+...
+```
+
+Then we can run commands like
+
+```
+rre inDesignOnHolly idMakePDF.jsx
+```
+
+and that would execute the `idMakePDF.jsx` on the coordinator `net.tightener.coordinator.indesign.17.0` on `holly.rorohiko.com`.
