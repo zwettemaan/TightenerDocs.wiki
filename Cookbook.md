@@ -57,6 +57,8 @@ editFile rt.bat
 
 to view these files.
 
+<img src="https://github.com/zwettemaan/TightenerDocs/wiki/images/one-node-swarm.png">
+
 ## reflector
 
 `net.tightener.coordinator.reflector` aka. `reflector` is a second type of coordinator. 
