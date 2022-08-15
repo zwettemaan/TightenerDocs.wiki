@@ -79,6 +79,12 @@ Equivalent `config.ini` entry:
 isInteractive = 1
 ```
 
+Example:
+
+```
+Tightener -N myconsole -t n -i
+```
+
 ## -n: coordinator (Reverse Domain Name)
 
 By default, when launching from the command line, Tightener will try to be `main` (aka `net.tightener.coordinator.main`)
@@ -111,6 +117,20 @@ Tightener -N console
 Tightener -n net.tightener.coordinator.console
 ```
 
+## -r: remote coordinator
+
+Send the script provided with the `-f` paramater to this coordinator.
+
+The coordinator can be a fully qualified RDN (Reverse Domain Name) or a coordinator shorthand defined in the `config.ini` in the `[coordinatorMap]` section.
+
+`-r` works together with `-f`.
+
+Example:
+
+```
+Tightener -r indesign -f someScript.tql
+```
+
 ## -s: make this coordinator long-lived
 
 Most Tightener coordinators are short-lived, and try to quit ASAP (e.g. after running a script).
@@ -127,6 +147,12 @@ isServer = 1
 ```
 
 `main` and `reflector` are two coordinators that are configured to be long-lived.
+
+Example:
+
+```
+Tightener -N myOwnReflector -t n -s
+```
 
 ## -w: quit delay in milliseconds
 
