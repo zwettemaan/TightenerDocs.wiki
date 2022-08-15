@@ -1,4 +1,9 @@
-The Tightener executable, which drives commands like `rt`, `rrt`, `rre`, `evalTQL`... takes a number of command line parameters:
+The Tightener executable, which drives commands like `rt`, `rrt`, `rre`, `evalTQL`... takes a number of command line parameters.
+
+Some of these command line parameters have equivalent entries in the `config.ini`. 
+
+When both `config.ini` and command line settings are used, the command line settings will take precedence over the values in the `config.ini`.
+
 
 ## -c: designated config.ini
 
@@ -9,6 +14,54 @@ Examples:
 ```
 Tightener -c ~/Desktop/myOwnConfig.ini
 Tightener -c %USERPROFILE%\Desktop\myOwnConfig.ini
+```
+
+## -e: console echo type
+
+(Internal).
+
+`-e` determines how the internal console reading functions behave. This switch is only useful when debugging Tightener from the Xcode IDE: when doing that, the Tightener exhibits a 'double echo' and each typed character is echoed twice.
+
+Setting `-e 0` turns off Tightener's own echo, leaving only the echo from Xcode, and that makes it possible to run Tightener in console mode from an Xcode IDE debug session.
+
+Equivalent `config.ini` entry:
+
+```
+[config]
+consoleEcho = 1
+```
+
+```
+0 = NONE
+1 = TERMIOS
+2 = HARDCODED
+3 = TERMIOS_AND_HARDCODED
+```
+Internally in C++
+```
+    if (fEchoType == EchoType::TERMIOS || fEchoType == EchoType::TERMIOS_AND_HARDCODED)
+    {
+        termios.c_lflag |= ECHO;
+    }
+    else
+    {
+        termios.c_lflag &= ~ECHO;
+    }
+...
+                if (fEchoType == EchoType::HARDCODED || fEchoType == EchoType::TERMIOS_AND_HARDCODED)
+                {
+#if IS_MAC || IS_LINUX
+                    putchar(c);
+#endif // IS_MAC || IS_LINUX
+#if IS_WINDOWS
+                    if (c == '\r')
+                    {
+                        _putch('\n');
+                    }
+                    _putch(c);
+#endif // IS_WINDOWS
+                }
+            }
 ```
 
 ## -n: coordinator (Reverse Domain Name)
@@ -45,54 +98,38 @@ Tightener -n net.tightener.coordinator.console
 
 ## -w: quit delay in milliseconds
 
-`-w` tells Tightener to wait for some time when it is instructed to quit (e.g. by a script that calls the `quit()` function).
+`-w` tells Tightener to wait for some time when it is instructed to quit.
+
+Tightener might want to quit because it is a short-lived coordinator (non-server), or it is a long-lived coordinator (server) executing a script that calls the `quit()` function.
 
 Delaying the quit allows Tightener to continue receiving data and executing callbacks. This is useful when this Tightener coordinator is interacting with another coordinator, and the response might take a while to arrive. 
+
+Equivalent `config.ini` entry:
+
+```
+[config]
+eventLoopMicroseconds = 50000
+```
 
 Example:
 
 ```
-Tightener -N scriptrunner2 -w 10000
+Tightener -N scriptrunner123 -w 10000
 ```
 
-## -e: console echo type
+## -s: make this coordinator long-lived
 
-(Internal).
+Most Tightener coordinators are short-lived, and try to quit ASAP (e.g. after running a script).
+
+In some cases, we want to keep coordinators alive for a long time, as background processes.
+
+This is achieved by using the `-s` switch.
+
+Equivalent `config.ini` entry:
 
 ```
-0 = NONE
-1 = TERMIOS
-2 = HARDCODED
-3 = TERMIOS_AND_HARDCODED
-```
-Internally in C++
-```
-    if (fEchoType == EchoType::TERMIOS || fEchoType == EchoType::TERMIOS_AND_HARDCODED)
-    {
-        termios.c_lflag |= ECHO;
-    }
-    else
-    {
-        termios.c_lflag &= ~ECHO;
-    }
-...
-                if (fEchoType == EchoType::HARDCODED || fEchoType == EchoType::TERMIOS_AND_HARDCODED)
-                {
-#if IS_MAC || IS_LINUX
-                    putchar(c);
-#endif // IS_MAC || IS_LINUX
-#if IS_WINDOWS
-                    if (c == '\r')
-                    {
-                        _putch('\n');
-                    }
-                    _putch(c);
-#endif // IS_WINDOWS
-                }
-            }
+[config]
+isServer = 1
 ```
 
-`-e` determines how the internal console reading functions behave. This switch is only useful when debugging Tightener from the Xcode IDE: when doing that, the Tightener exhibits a 'double echo' and each typed character is echoed twice.
-
-Setting `-e 0` turns off Tightener's own echo, leaving only the echo from Xcode, and that makes it possible to run Tightener in console mode from an Xcode IDE debug session.
-
+`main` and `reflector` are two coordinators that are configured to be long-lived.
