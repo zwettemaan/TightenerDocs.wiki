@@ -124,7 +124,7 @@ Launch the console-based, network-enabled `main` coordinator. This coordinator w
 
 Because Tightener only allows a single coordinator `net.tightener.coordinator.main`, you need to make sure no other `main` coordinator is running.
 
-If there is already a `main` coordinator running in the background, this command will attempt to launch the coordinator, which will then immediately quit.
+If there is already a `main` coordinator running in the background, this command will attempt to launch, and then immediately quit.
 
 This command will block the current command line window - you might want to use 
 
@@ -166,7 +166,7 @@ It has a crude graphical UI which will show some of the messages being passed th
 
 Because Tightener only allows a single coordinator `net.tightener.coordinator.main`, you need to make sure no other `main` coordinator is running.
 
-If there is already a `main` coordinator running in the background, this command will attempt to launch the coordinator, which will then immediately quit.
+If there is already a `main` coordinator running in the background, this command will attempt to launch and then immediately quit.
 
 This command will block the current command line window - you might want to use 
 
@@ -332,7 +332,7 @@ Will invoke `killApps`, then launch the local, non-network-enabled 'main' coordi
 
 Because Tightener only allows a single coordinator `net.tightener.coordinator.main`, you need to make sure no other `main` coordinator is running.
 
-If there is already a `main` coordinator running in the background, this command will attempt to launch the coordinator, which will then immediately quit.
+If there is already a `main` coordinator running in the background, this command will attempt to launch and then immediately quit.
 
 This command will block the command line window; you might want use
 
