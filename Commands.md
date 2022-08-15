@@ -126,6 +126,20 @@ Because Tightener only allows a single coordinator `net.tightener.coordinator.ma
 
 If there is already a `main` coordinator running in the background, this command will attempt to launch the coordinator, which will then immediately quit.
 
+This command will block the current command line window - you might want to use 
+
+```
+gwConsole &
+```
+
+or
+
+```
+START gwConsole
+```
+
+to launch as a background task
+
 You could use
 ```
 killApps
@@ -153,6 +167,20 @@ It has a crude graphical UI which will show some of the messages being passed th
 Because Tightener only allows a single coordinator `net.tightener.coordinator.main`, you need to make sure no other `main` coordinator is running.
 
 If there is already a `main` coordinator running in the background, this command will attempt to launch the coordinator, which will then immediately quit.
+
+This command will block the current command line window - you might want to use 
+
+```
+gwui &
+```
+
+or
+
+```
+START gwui
+```
+
+to launch as a background task
 
 You could use
 ```
@@ -263,7 +291,7 @@ Usage:
 rt <tqlScriptFile> [ <waitBeforeQuitMilliseconds> ]
 ```
 
-By default, `rrt` will wait for 500ms seconds before terminating - this to allow any remote node invoked from inside the script some time to send back some data.
+By default, `rt` will wait for 500ms seconds before terminating - this to allow any remote node invoked from inside the script some time to send back some data.
 
 In some cases, this is not enough and we can lengthen that time as needed, e.g.
 
@@ -271,22 +299,56 @@ In some cases, this is not enough and we can lengthen that time as needed, e.g.
 rt someScript.tql 10000
 ```
 
-## Tightener
+## setPath
 
-Running the `Tightener` executable from the command line without any parameters is equivalent to launching a local, non-network enabled `main` coordinator.
+(Internal). Calculate various paths and store them into environment variables. Used by the installer scripts.
+
+## setupEnvironment
+
+(Internal). Calculate various paths and adjust the environment or profile as needed. Used by the installer scripts.
+
+## startConsole
+
+Launch an interactive Tightener session using the `console` coordinator. You can type Tightener commands and they are immediately executed.
+
+Currently does not allow using the arrow keys to move the cursor around. All you can do is <Backspace>. 
+
+Example:
+
+```
+startConsole
+sysInfo().APP_DIR
+sysInfo().ini.placeholders.MAIN_APP
+sysInfo().buildDate
+a = 12;
+function x(b) { stdOut((b+2) + "\n"); }
+x(a)
+quit()
+```
+
+## startServer
+
+Will invoke `killApps`, then launch the local, non-network-enabled 'main' coordinator.
 
 Because Tightener only allows a single coordinator `net.tightener.coordinator.main`, you need to make sure no other `main` coordinator is running.
 
 If there is already a `main` coordinator running in the background, this command will attempt to launch the coordinator, which will then immediately quit.
 
-You could use
-```
-killApps
-Tightener
-```
-to make sure no other `main` coordinator is active prior to launch.
+This command will block the command line window; you might want use
 
-It is allowed to use `Tightener` even if the `main` coordinator is set to something different in the `config.ini`.
+```
+startServer &
+```
+
+or 
+
+```
+START startServer
+```
+
+to launch as a background task.
+
+It is allowed to use this coordinator even if the `main` coordinator is set to something different in the `config.ini`.
 
 Tightener uses a 'first come, first served' approach: if a `main` coordinator is already running, it will not attempt to launch another `main` coordinator, and hence, it might ignore what is set in the `config.ini`.
 
@@ -296,3 +358,11 @@ To make this `main` coordinator the default, edit `config.ini` and set
 [placeholders]
 MAIN_APP = "${LOCAL_TIGHTENER_RELEASE}"
 ```
+
+## updateEnvironmentInProfile
+
+(Internal). Used by the installer.
+
+## whatIsRunning
+
+Queries the OS for currently running processes and filters the Tightener coordinators from that list.
