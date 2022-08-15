@@ -351,7 +351,7 @@ In other words, the string `indesign` in the URL `tgh://holly.rorohiko.com/indes
 
 It is important to grasp that in order to resolve a target like `indesign` on the Linux machine, we are relying on _two_ independent `config.ini` files: one on the Linux machine and a second one on `holly.rorohiko.com`. 
 
-First, the `config.ini` on Linux maps the word `indesign` to a URL `tgh://holly.rorohiko.com/indesign/main`. This URL eventually ends up on `holly.rorohiko.com` which then uses its own `config.ini` further resolve `indesign/main` to `net.tightener.coordinator.indesign.17.0/main`, which gives us the fully resolved URL: `tgh://holly.rorohiko.com/indesinet.tightener.coordinator.indesign.17.0/main`.
+First, the `config.ini` on Linux maps the word `indesign` to a URL `tgh://holly.rorohiko.com/indesign/main`. This URL eventually ends up on `holly.rorohiko.com` which then uses its own `config.ini` further resolve `indesign/main` to `net.tightener.coordinator.indesign.17.0/main`, which gives us the fully resolved URL: `tgh://holly.rorohiko.com/net.tightener.coordinator.indesign.17.0/main`.
 
 Restart your `main` node:
 
@@ -368,29 +368,3 @@ rre indesign idMakePDF.jsx
 ```
 
 on the Linux machine and this will execute the script on the Mac.
-
-Another example to show that we could also use different names to make it easier to distinguish things - e.g. the `config.ini` on the Linux machine says:
-
-```
-[urlMap]
-...
-inDesignOnHolly = tgh://holly.rorohiko.com/localDesktopInDesign/main
-...
-```
-
-and then `holly.rorohiko.com` has its own `config.ini` that says
-
-```
-[coordinatorMap]
-...
-localDesktopInDesign = net.tightener.coordinator.indesign.17.0
-...
-```
-
-Now we can run commands like
-
-```
-rre inDesignOnHolly idMakePDF.jsx
-```
-
-and that would execute the `idMakePDF.jsx` on the coordinator `net.tightener.coordinator.indesign.17.0` on `holly.rorohiko.com`.
