@@ -54,7 +54,7 @@ On Windows, this directory contains a placeholder files that match the named pip
 
 This directory contains temporary files which reflect the process ID of a running coordinator. It is used by the main coordinator to match a coordinator name with a running process.
 
-For any Tightener coordinator that is launched with a `-d` command line switch, there will also be `.json` files with the sysInfo() for that active coordinator.
+For any Tightener coordinator that is launched with a `-d` command line switch, there will also be `.json` files with the `sysInfo()` for that active coordinator.
 
 This allows external processes to monitor a running coordinator. External processes can delete the `.json` file, and if the coordinator is active, the file should reappear shortly thereafter.
 
