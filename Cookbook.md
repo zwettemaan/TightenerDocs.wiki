@@ -345,9 +345,13 @@ indesign = tgh://holly.rorohiko.com/indesign/main
 ```
 This tells the Tightener swarm on Linux that the local URL shorthand `indesign` refers to the `indesign` coordinator on `holly.rorohiko.com`.
 
-The second reference in this example is a reference to a coordinator on `holly.rorohiko.com`.
+The second mention of `indesign` in this example is a shorthand reference to a coordinator on `holly.rorohiko.com`.
 
 In other words, the string `indesign` in the URL `tgh://holly.rorohiko.com/indesign/main` will be resolved to a fully qualified RDN by `holly.rorohiko.com` using the `config.ini` file on holly. 
+
+It is important to grasp that in order to resolve a target like `indesign` on the Linux machine, we are relying on _two_ independent `config.ini` files: one on the Linux machine and a second one on `holly.rorohiko.com`. 
+
+First, the `config.ini` on Linux maps the word `indesign` to a URL `tgh://holly.rorohiko.com/indesign/main`. This URL eventually ends up on `holly.rorohiko.com` which then uses its own `config.ini` further resolve `indesign/main` to `net.tightener.coordinator.indesign.17.0/main`, which gives us the fully resolved URL: `tgh://holly.rorohiko.com/indesinet.tightener.coordinator.indesign.17.0/main`.
 
 Restart your `main` node:
 
