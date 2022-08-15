@@ -20,6 +20,7 @@
 ## Commands
 
 [Commands](Commands)
+[Command Line Switches](Tightener-Command-Line-Switches)
 
 ## Environment
 
