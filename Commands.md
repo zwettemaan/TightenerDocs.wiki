@@ -34,7 +34,7 @@ I made an effort to make all these scripts 'human-readable'. You're encouraged t
 
 This command will change directory into the local data directory used by Tightener. This is different for each platform.
 
-- Mac: `~/Library/Application Support/net.tightener/`
+- Mac: `~/Library/Application Support/net.tightener`
 - Windows: `%APPDATA%\net.tightener`
 - Linux: `~/.net.tightener/net.tightener`
 
@@ -58,5 +58,83 @@ This directory contains temporary files which reflect the process ID of a runnin
 
 This directory stores the `config.ini` file for the computer.
 
+## cd_tightener
+
+This command will change directory into the installation directory of Tightener. 
+
+Tightener does not need to be installed in any particular location.
+
+However if you move the Tightener directory, you need to uninstall and reinstall to adjust the PATH and other environment variables.
+
+## clearEnvironment
+
+(Internal) This command is used by the uninstaller
+
+## copyConfig
+
+This command will make a customized copy of the template config.ini into the `SysConfig` directory.
+
+The file in `SysConfig` is not identical to template file: the copy is prefixed with a few additional lines:
+```
+[placeholders]
+TIGHTENER_RELEASE_ROOT = "/Path/to/where/you/installed/Tightener"
+```
+This allows Tightener to find its own install directory.
+
+Use the `editConfig` command to invoke a text editor on the active `config.ini`
+
+## editConfig
+
+Calls a text editor to edit the active `config.ini` in the `SysConfig` directory.
+
+Make sure that you've adjusted the script to invoke your text editor - Tightener does not know what your favorite text editor is so you need to tell it.
+
+https://github.com/zwettemaan/TightenerDocs/wiki/Configuring#configure-your-text-editor
+
+## editFile
+
+Call the text editor to edit a file. Example:
+
+```
+cd_scripts
+editFile copyConfigMac
+```
+
+## evalTQL
+
+Evaluate a string in TQL (Tightener Query Language).
+
+Examples:
+
+Calculate 1+2:
+
+```
+evalTQL 1+2
+```
+
+Query `config.ini` and retrieve the configured INDESIGN_VERSION:
+
+```
+evalTQL "sysInfo().ini.placeholders.INDESIGN_VERSION"
+```
+
+## gwConsole
+
+Launch the console-baed, network-enabled `main` coordinator.
+
+Because Tightener only allows a single coordinator `net.tightener.coordinator.main`, you need to make sure no other `main` coordinator is running.
+
+If there is already a `main` coordinator running in the background, this command will launch the coordinator and immediately quit.
+
+You could use
+```
+killApps
+gwConsole
+```
+to make sure no other `main` coordinator is active prior to launch.
+
+It is allowed to use `gwConsole` even if the `main` coordinator is set to something different in the `config.ini`.
+
+Tightener uses a 'first come, first served' approach: if a `main` coordinator is already running, it will not attempt to launch another `main` coordinator, and hence, it might ignore what is set in the `config.ini`.
 
 
