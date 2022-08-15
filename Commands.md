@@ -30,7 +30,33 @@ This command will change directory into the Tightener `CommandLine/Scripts` dire
 
 I made an effort to make all these scripts 'human-readable'. You're encouraged to open them in a text editor and inspect them to gain a better understanding of Tightener.
 
+## cd_settings
 
+This command will change directory into the local data directory used by Tightener. This is different for each platform.
+
+- Mac: ~/Library/Application Support/net.tightener/
+- Windows: %APPDATA%\net.tightener
+- Linux: ~/.net.tightener/net.tightener
+
+This directory contains the following subdirectories:
+
+### Logs
+
+This is a directory for keeping log files
+
+### NamedPipes
+
+On Mac and Linux, this directory contains the named pipes that allow coordinators to communicate with each other. Each named pipe is named after the coordinator that reads the pipe (e.g. the `main` coordinator will be reading a pipe by the name of `net.tightener.coordinator.main`.
+
+On Windows, this directory contains a placeholder files that match the named pipes used for communication. Each placeholder file is named after the coordinator that reads the pipe (e.g. the `main` coordinator will be reading a pipe that corresponds to a placeholder file by the name of `net.tightener.coordinator.main`).
+
+### SessionData
+
+This directory contains temporary files which reflect the process ID of a running coordinator. It is used by the main coordinator to match a coordinator name with a running process.
+
+### SysConfig
+
+This directory stores the `config.ini` file for the computer.
 
 
 
