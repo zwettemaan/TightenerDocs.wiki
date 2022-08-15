@@ -196,6 +196,41 @@ editFile idSetEnv
 
 This Mac/Linux script shows how `evalTQL` is used to extract the relevant data from the `config.ini`.
 
+## idPluginInstall
+
+Install the Tightener plug-in into InDesign. This command will consult `config.ini` and copy the correct plug-in version into the designated InDesign Plug-Ins folder.
+
+## idPluginRemove
+
+Remove the Tightener plug-in from InDesign. This command will consult `config.ini` and remove the plug-in the designated InDesign Plug-Ins folder.
+
+## idSetEnv
+
+(Internal). Consult `config.ini` and set environment variables to reflect the InDesign configuration.
+
+## killApps
+
+Check the list of running processes for Tightener coordinators, and terminate them.
+
+This only affects 'core' coordinators like `main`, `console`, `scriptrunner`, `reflector`. It will not kill InDesign or InDesign Server, despite them having the Tightener plug-in installed.
+
+## rre
+
+Run Remote extendScript
+
+Usage:
+```
+rre <coordinator> <extendScriptFile> [ <waitBeforeQuitMilliseconds> ]
+```
+
+By default, `rre` will wait for 10 seconds before terminating - this to allow a remote node some time to send back some data.
+
+If the targeted coordinator is on the local machine, then 10 seconds is a huge overkill - 500 or 1000 ms is plenty - e.g.
+
+```
+rre indesign idMakePDF.jsx 1000
+```
+
 ## Tightener
 
 Running the `Tightener` executable from the command line without any parameters is equivalent to launching a local, non-network enabled `main` coordinator.
