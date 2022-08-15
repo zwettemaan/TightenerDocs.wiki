@@ -69,6 +69,32 @@ cd_scripts
 editFile setPathLinux
 ```
 
+## TIGHTENER_CONFIG_NODE_NAME
+
+`TIGHTENER_CONFIG_NODE_NAME` is something that should be set to a meaningful name when installing Tightener. 
+
+On Mac you need to set it in `.zshenv` and `.profile`
+
+On Linux you need to set it in `.bashrc` and `.profile`
+
+On Windows you need to set it in your Windows environment. Go to Start and type 'edit environment' to bring up the environment. Add or modify `TIGHTENER_CONFIG_NODE_NAME` to be a descriptive name for the computer you're using.
+
+This node name can then be used to make entries into the `config.ini` which are specific to this workstation.
+
+This allows us to use a single, monolithic `config.ini` to be used on many computers, while still allowing each individual computer to have specific settings in the `config.ini`
+
+For example, if my Linux computer has `TIGHTENER_CONFIG_NODE_NAME=andy` we could have in the `config.ini`:
+
+```
+[urlMap]
+myInDesign = tgh:///indesign/main
+myInDesign.andy = tgh://holly.rorohiko.com/indesign/main
+```
+
+which would configure `myInDesign` to refer to the local InDesign on all workstations, except for `andy` where `myInDesign` actually points to a remote myInDesign on a computer named `holly.rorohiko.com`.
+
+This `config.ini` can be shared between all computers involved, and still, `andy` would know to reach out to `holly` to run InDesign scripts.
+
 ## TIGHTENER_BINARIES
 
 `TIGHTENER_BINARIES` is a path to where the binary executables for the installed Tightener are installed.
