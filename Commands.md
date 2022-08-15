@@ -137,4 +137,64 @@ It is allowed to use `gwConsole` even if the `main` coordinator is set to someth
 
 Tightener uses a 'first come, first served' approach: if a `main` coordinator is already running, it will not attempt to launch another `main` coordinator, and hence, it might ignore what is set in the `config.ini`.
 
+To make this `main` coordinator the default, edit `config.ini` and set
 
+```
+[placeholders]
+MAIN_APP = "${XOJO_CMDLINE_TIGHTENER_RELEASE}"
+```
+
+## gwui
+
+Launch the UI-based, network-enabled `main` coordinator. This coordinator will enable the Tightener network features.
+
+It has a crude graphical UI which will show some of the messages being passed through the `main` coordinator.
+
+Because Tightener only allows a single coordinator `net.tightener.coordinator.main`, you need to make sure no other `main` coordinator is running.
+
+If there is already a `main` coordinator running in the background, this command will attempt to launch the coordinator, which will then immediately quit.
+
+You could use
+```
+killApps
+gwui
+```
+to make sure no other `main` coordinator is active prior to launch.
+
+It is allowed to use `gwui` even if the `main` coordinator is set to something different in the `config.ini`.
+
+Tightener uses a 'first come, first served' approach: if a `main` coordinator is already running, it will not attempt to launch another `main` coordinator, and hence, it might ignore what is set in the `config.ini`.
+
+
+To make this `main` coordinator the default, edit `config.ini` and set
+
+```
+[placeholders]
+MAIN_APP = "${XOJO_UI_TIGHTENER_RELEASE}"
+```
+
+## Tightener
+
+Running the `Tightener` executable from the command line without any parameters is equivalent to launching a local, non-network enabled `main` coordinator.
+
+Because Tightener only allows a single coordinator `net.tightener.coordinator.main`, you need to make sure no other `main` coordinator is running.
+
+If there is already a `main` coordinator running in the background, this command will attempt to launch the coordinator, which will then immediately quit.
+
+You could use
+```
+killApps
+Tightener
+```
+to make sure no other `main` coordinator is active prior to launch.
+
+It is allowed to use `Tightener` even if the `main` coordinator is set to something different in the `config.ini`.
+
+Tightener uses a 'first come, first served' approach: if a `main` coordinator is already running, it will not attempt to launch another `main` coordinator, and hence, it might ignore what is set in the `config.ini`.
+
+To make this `main` coordinator the default, edit `config.ini` and set
+
+```
+[placeholders]
+MAIN_APP = "${LOCAL_TIGHTENER_RELEASE}"
+```
