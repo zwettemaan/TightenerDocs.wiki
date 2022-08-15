@@ -43,7 +43,7 @@ ECHO %TIGHTENER_VERSION%
 
 On Mac and Linux, some of the commands provided by Tightener are implemented as aliases, rather than scripts.
 
-For example, Windows has `cd_id.bat`; Mac and Linux have an alias `cd_id`.
+For example, Windows has `cd_settings.bat`; Mac and Linux have an alias `cd_settings`.
 
 These aliases include:
 
