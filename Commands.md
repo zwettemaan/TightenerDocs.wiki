@@ -34,9 +34,9 @@ I made an effort to make all these scripts 'human-readable'. You're encouraged t
 
 This command will change directory into the local data directory used by Tightener. This is different for each platform.
 
-- Mac: ~/Library/Application Support/net.tightener/
-- Windows: %APPDATA%\net.tightener
-- Linux: ~/.net.tightener/net.tightener
+- Mac: `~/Library/Application Support/net.tightener/`
+- Windows: `%APPDATA%\net.tightener`
+- Linux: `~/.net.tightener/net.tightener`
 
 This directory contains the following subdirectories:
 
