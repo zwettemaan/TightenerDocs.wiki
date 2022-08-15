@@ -64,6 +64,31 @@ Internally in C++
             }
 ```
 
+## -d: keep session data up-to-date
+
+Adding `-d` to the command line will tell Tightener to create and regularly update a session data file. 
+
+The SessionData files are `.json` files in the SessionData directory.
+
+To see the SessionData files:
+
+```
+cd_settings
+cd SessionData
+```
+
+If a coordinator is running with -d, you can delete the SessionData JSON file for that coordinator, and it will auto-update and reappear.
+
+## -f: script file to execute
+
+Execute the script file provided. `-f` can be used in conjuction with `-r` and `-o` to execute scripts on a remote coordinator.
+
+Example:
+
+```
+Tightener -N myScriptRunner -f someScript.tql
+```
+
 ## -i: interactive
 
 The `-i` switch enables the Tightener console. It will allow direct keyboard input and will honor the backspace key.
@@ -117,18 +142,37 @@ Tightener -N console
 Tightener -n net.tightener.coordinator.console
 ```
 
+## -o: remote timeout in milliseconds
+
+When sending a script to a remote coordinator by way of `-r` and `-f`, wait for this amount of time for the script to complete.
+
+`-r` works together with `-f` and `-o`.
+
+Equivalent `config.ini` entry (which uses microseconds, not milliseconds):
+
+```
+[config]
+remoteTimeoutMicroseconds = 10000000
+```
+
+Example:
+
+```
+Tightener -N myRunner -r indesign -f someScript.tql -o 10000
+```
+
 ## -r: remote coordinator
 
 Send the script provided with the `-f` paramater to this coordinator.
 
 The coordinator can be a fully qualified RDN (Reverse Domain Name) or a coordinator shorthand defined in the `config.ini` in the `[coordinatorMap]` section.
 
-`-r` works together with `-f`.
+`-r` works together with `-f` and `-o`.
 
 Example:
 
 ```
-Tightener -r indesign -f someScript.tql
+Tightener -N myRunner -r indesign -f someScript.tql
 ```
 
 ## -s: make this coordinator long-lived
@@ -152,6 +196,17 @@ Example:
 
 ```
 Tightener -N myOwnReflector -t n -s
+```
+
+## -t: run internal tests on startup
+
+(Internal).
+
+`-t y` or `-t n`. This runs a battery of internal tests. This will fail in the release version of Tightener because the test-scripts are not in the released material.
+
+```
+[config]
+runTests = 1
 ```
 
 ## -w: quit delay in milliseconds
