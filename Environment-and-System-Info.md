@@ -6,7 +6,7 @@ evalTQL "sysInfo()"
 ```
 and inspect the resulting JSON data structure.
 
-evalTQL output can easily be captured into an environment variable. For example, to access the current Tightener version, you can use 
+`evalTQL` output can easily be captured into an environment variable. For example, to access the current Tightener version, you can use 
 
 ```
 evalTQL "sysInfo().version"
