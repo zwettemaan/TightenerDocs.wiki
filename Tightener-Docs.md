@@ -17,6 +17,10 @@
 
 [Cookbook](Cookbook)
 
+## Commands
+
+[Commands](Commands)
+
 ## Targets
 
 [Targets](Targets)
