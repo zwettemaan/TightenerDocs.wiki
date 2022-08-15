@@ -124,7 +124,7 @@ Launch the console-based, network-enabled `main` coordinator. This coordinator w
 
 Because Tightener only allows a single coordinator `net.tightener.coordinator.main`, you need to make sure no other `main` coordinator is running.
 
-If there is already a `main` coordinator running in the background, this command will launch the coordinator and immediately quit.
+If there is already a `main` coordinator running in the background, this command will attempt to launch the coordinator, which will then immediately quit.
 
 You could use
 ```
