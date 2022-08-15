@@ -64,6 +64,21 @@ Internally in C++
             }
 ```
 
+## -i: interactive
+
+The `-i` switch enables the Tightener console. It will allow direct keyboard input and will honor the backspace key.
+
+The `console` coordinator is configured to use `-i`. 
+
+`-s` and `-i` cannot be used at the same time.
+
+Equivalent `config.ini` entry:
+
+```
+[config]
+isInteractive = 1
+```
+
 ## -n: coordinator (Reverse Domain Name)
 
 By default, when launching from the command line, Tightener will try to be `main` (aka `net.tightener.coordinator.main`)
@@ -96,6 +111,23 @@ Tightener -N console
 Tightener -n net.tightener.coordinator.console
 ```
 
+## -s: make this coordinator long-lived
+
+Most Tightener coordinators are short-lived, and try to quit ASAP (e.g. after running a script).
+
+In some cases, we want to keep coordinators alive for a long time, as background processes.
+
+This is achieved by using the `-s` switch.
+
+Equivalent `config.ini` entry:
+
+```
+[config]
+isServer = 1
+```
+
+`main` and `reflector` are two coordinators that are configured to be long-lived.
+
 ## -w: quit delay in milliseconds
 
 `-w` tells Tightener to wait for some time when it is instructed to quit.
@@ -116,20 +148,3 @@ Example:
 ```
 Tightener -N scriptrunner123 -w 10000
 ```
-
-## -s: make this coordinator long-lived
-
-Most Tightener coordinators are short-lived, and try to quit ASAP (e.g. after running a script).
-
-In some cases, we want to keep coordinators alive for a long time, as background processes.
-
-This is achieved by using the `-s` switch.
-
-Equivalent `config.ini` entry:
-
-```
-[config]
-isServer = 1
-```
-
-`main` and `reflector` are two coordinators that are configured to be long-lived.
