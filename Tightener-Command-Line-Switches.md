@@ -43,4 +43,56 @@ Tightener -N console
 Tightener -n net.tightener.coordinator.console
 ```
 
+## -w: quit delay in milliseconds
+
+`-w` tells Tightener to wait for some time when it is instructed to quit (e.g. by a script that calls the `quit()` function).
+
+Delaying the quit allows Tightener to continue receiving data and executing callbacks. This is useful when this Tightener coordinator is interacting with another coordinator, and the response might take a while to arrive. 
+
+Example:
+
+```
+Tightener -N scriptrunner2 -w 10000
+```
+
+## -e: console echo type
+
+(Internal).
+
+```
+0 = NONE
+1 = TERMIOS
+2 = HARDCODED
+3 = TERMIOS_AND_HARDCODED
+```
+Internally in C++
+```
+    if (fEchoType == EchoType::TERMIOS || fEchoType == EchoType::TERMIOS_AND_HARDCODED)
+    {
+        termios.c_lflag |= ECHO;
+    }
+    else
+    {
+        termios.c_lflag &= ~ECHO;
+    }
+...
+                if (fEchoType == EchoType::HARDCODED || fEchoType == EchoType::TERMIOS_AND_HARDCODED)
+                {
+#if IS_MAC || IS_LINUX
+                    putchar(c);
+#endif // IS_MAC || IS_LINUX
+#if IS_WINDOWS
+                    if (c == '\r')
+                    {
+                        _putch('\n');
+                    }
+                    _putch(c);
+#endif // IS_WINDOWS
+                }
+            }
+```
+
+`-e` determines how the internal console reading functions behave. This switch is only useful when debugging Tightener from the Xcode IDE: when doing that, the Tightener exhibits a 'double echo' and each typed character is echoed twice.
+
+Setting `-e 0` turns off Tightener's own echo, leaving only the echo from Xcode, and that makes it possible to run Tightener in console mode from an Xcode IDE debug session.
 
