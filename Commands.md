@@ -173,6 +173,29 @@ To make this `main` coordinator the default, edit `config.ini` and set
 MAIN_APP = "${XOJO_UI_TIGHTENER_RELEASE}"
 ```
 
+## idLaunch
+
+Launch InDesign. This command will consult `config.ini` and launch the designated copy of InDesign or InDesign Server.
+
+The relevant `config.ini` options are:
+```
+[placeholders]
+INDESIGN_VERSION = 2022
+INDESIGN_SDK_VERSION = 17.0
+INDESIGN_COORDINATOR_SUFFIX = "${INDESIGN_DESKTOP_SUFFIX}"
+INDESIGN_SERVER_CONFIGURATION = configuration
+INDESIGN_SERVER_PORT = noport
+```
+
+For more relevant info, try
+
+```
+cd_scripts
+editFile idSetEnv
+```
+
+This Mac/Linux script shows how `evalTQL` is used to extract the relevant data from the `config.ini`.
+
 ## Tightener
 
 Running the `Tightener` executable from the command line without any parameters is equivalent to launching a local, non-network enabled `main` coordinator.
