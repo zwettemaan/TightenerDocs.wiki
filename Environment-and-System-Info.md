@@ -1,3 +1,42 @@
+# System info
+
+A lot of Tightener system info is accessible by way of `evalTQL`. Try running
+```
+evalTQL "sysInfo()"
+```
+and inspect the resulting JSON data structure.
+
+evalTQL output can easily be captured into an environment variable. For example, to access the current Tightener version, you can use 
+
+```
+evalTQL "sysInfo().version"
+```
+
+Example command line script (Mac/Linux):
+```
+TIGHTENER_VERSION=`evalTQL "sysInfo().version"`
+echo ${TIGHTENER_VERSION}
+```
+
+Example .bat script (Windows):
+```
+@ECHO OFF
+FOR /f %%A IN ('evalTQL "sysInfo().version"') DO SET TIGHTENER_VERSION=%%A
+ECHO %TIGHTENER_VERSION%
+```
+
+## Tightener Version
+
+`sysInfo().version`
+
+## Tightener Build Date
+
+`sysInfo().buildDate`
+
+## Tightener Build Time
+
+`sysInfo().buildTime`
+
 # Environment Variables
 
 ## alias
