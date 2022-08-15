@@ -5,12 +5,10 @@
 First, open a new command line or Terminal window, and type:
 
 ```
-cd "${TIGHTENER_RELEASE_ROOT}"
+cd_tightener
 ```
-or
-```
-CD "%TIGHTENER_RELEASE_ROOT%"
-```
+
+(with an underscore between `cd` and `tightener`).
 
 This should take you into the Tightener directory. If it does not, you need to verify the installation.
 
