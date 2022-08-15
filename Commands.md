@@ -216,7 +216,9 @@ This only affects 'core' coordinators like `main`, `console`, `scriptrunner`, `r
 
 ## rre
 
-Run Remote extendScript
+Run Remote ExtendScript
+
+The `scriptrunner` coordinator is launched, and this coordinator then forwards the script to `main` for routing and processing.
 
 Usage:
 ```
@@ -229,6 +231,44 @@ If the targeted coordinator is on the local machine, then 10 seconds is a huge o
 
 ```
 rre indesign idMakePDF.jsx 1000
+```
+
+## rrt
+
+Run Remote TQL script
+
+The `scriptrunner` coordinator is launched, and this coordinator then forwards the script to `main` for routing and processing.
+
+Usage:
+```
+rrt <coordinator> <tqlScriptFile> [ <waitBeforeQuitMilliseconds> ]
+```
+
+By default, `rrt` will wait for 10 seconds before terminating - this to allow a remote node some time to send back some data.
+
+If the targeted coordinator is on the local machine, then 10 seconds is a huge overkill - 500 or 1000 ms is plenty - e.g.
+
+```
+rrt indesign idMakePDF.tql 1000
+```
+
+## rt
+
+Run TQL script
+
+The `scriptrunner` coordinator is launched, and the TQL script is processed by this coordinator.
+
+Usage:
+```
+rt <tqlScriptFile> [ <waitBeforeQuitMilliseconds> ]
+```
+
+By default, `rrt` will wait for 500ms seconds before terminating - this to allow any remote node invoked from inside the script some time to send back some data.
+
+In some cases, this is not enough and we can lengthen that time as needed, e.g.
+
+```
+rt someScript.tql 10000
 ```
 
 ## Tightener
