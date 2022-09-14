@@ -8,7 +8,8 @@ For the Tightener project I've borrowed ideas from Adobe Bridge, AppleEvents, No
 
 Tightener is written in plain C++ 11, and has no external dependencies. It can be compiled into standalone apps and into plug-ins.
 
-![Tightener Bus](https://user-images.githubusercontent.com/3396477/190072936-2a31bbf1-9026-4f70-9884-8c9ac2af478b.png)
+![Tightener Bus Complete](https://user-images.githubusercontent.com/3396477/190253672-29e4c6fd-4489-44cf-9a5f-02ed01261a6c.png)
+
 
 [[https://github.com/zwettemaan/TightenerDocs/blob/main/TightenerConcept.pdf]]
 
