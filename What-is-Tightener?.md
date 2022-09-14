@@ -42,9 +42,9 @@ Tightener:
 - is not limited to a small set of apps
 - is easy to integrate because it has no external dependencies
 
-All you need is a standard C++ 11 compiler with the Standard C++ library.
+To embed Tightener into a native app, all you need is a standard C++ 11 compiler with the Standard C++ library. There are also various DLL versions of Tightener, which can be linked into third party programs.
 
-Tightener can be integrated into any environment that offers C or C++ bindings. This includes Adobe Creative Cloud applications, QuarkXPress,...
+Tightener can easily be integrated into any environment that offers C or C++ bindings. This includes Adobe Creative Cloud applications, QuarkXPress,...
 
 The target audience for this project is wide: on one extreme of the scale, I want to help creative people with limited developer experience write scripts for automating their apps, at the other extreme, I want to make it easy for seasoned developers to integrate a web server with InDesign Server.
 
