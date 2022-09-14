@@ -20,13 +20,17 @@ The controlling scripts could be written in any language: JavaScript, Python, PH
 
 Example use cases:
 
-- An InDesign user interactively developing a Python script in a Jupyter Notebook.
+- A scripter writing simple scripts wanting to protect and monetize their scripts without having to deal with a complicated app store.
 
-- An InDesign Server user interactively developing a Python script in a Jupyter Notebook.
+- A Node/JS or PHP-based web server needing to integrate with InDesign Server for renderings.
 
-- A Node/JS developer writing JavaScript code to control Illustrator
+- Developing a Python script in a Jupyter Notebook in order to automate InDesign Server. Test the script against a local copy of InDesign, then changing a single line and immediately run the same script from the same IDE in a remote instance of InDesign Server. 
 
-- A UXP developer building a UI and using Tightener to interact with the app DOM
+- An InDesign user interactively constructing a Python script in a Jupyter Notebook.
+
+- A Node/JS developer writing a single JavaScript to build a complex document using InDesign, Illustrator and Photoshop.
+
+- A UXP developer building a UI and using Tightener to interact with an extended app DOM
 
 # Design principles
 
