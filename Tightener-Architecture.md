@@ -1,6 +1,6 @@
 # The Tightener API
 
-Tightener provides the low-level ‘glue’ to communicate between nodes.
+Tightener provides the low-level ‘glue’ to communicate between nodes. These nodes can run on Mac, Windows or Linux.
 
 The Tightener API is like Adobe Bridge (the protocol, not the application).
 
