@@ -24,17 +24,17 @@ You need to figure out how to call your text editor from the command line. Once 
 
 For Mac, amend the file:
 ```
-${TIGHTENER_SYSCONFIG_ROOT}/editFile
+${TIGHTENER_SYSCONFIG_ROOT}editFile
 ```
 
 For Linux, amend the file:
 ```
-${TIGHTENER_SYSCONFIG_ROOT}/editFile
+${TIGHTENER_SYSCONFIG_ROOT}editFile
 ```
 
 For Windows, amend the file:
 ```
-%TIGHTENER_SYSCONFIG_ROOT%Config\editFile.bat
+%TIGHTENER_SYSCONFIG_ROOT%editFile.bat
 ```
 
 ## Initialize config.ini
