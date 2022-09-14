@@ -6,7 +6,7 @@ You should remove these manually (e.g. from InDesign or Xojo)
 
 ## Mac
 
-Right-click the `install.command` script. The Mac might complain about unidentified developers. Click the _Open_ button.
+Right-click the `uninstall.command` script. The Mac might complain about unidentified developers. Click the _Open_ button.
 
 Tightener will remove its settings to your `~/.zshenv` and `~/.profile` files.
 
