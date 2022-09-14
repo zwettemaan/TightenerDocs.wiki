@@ -1,6 +1,6 @@
 # System info
 
-A lot of Tightener system info is accessible by way of `evalTQL`. Try running
+A lot of Tightener system info is accessible by way of `evalTQL`. From a command line, try running
 ```
 evalTQL "sysInfo()"
 ```
