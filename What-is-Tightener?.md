@@ -58,20 +58,18 @@ What's worse: the tools that I _do_ use are neglected and have fallen by the way
 
 Adobe is hard at work building UXP (User Experience Platform). 
 
-UXP is very cool and all that, but it is heavy on the user interface end and light or non-existent when it comes to automating app core functionality.
+UXP is very cool and all that, but it is heavy on the user interface end and light when it comes to automating app core functionality.
 
-For the kind of work I do, UXP is highly irrelevant.
-
-What use is a great set of UI tools if all you can do is 'open document' and 'close document'?
+For the kind of work I do, UXP is less relevant.
 
 If I had the choice between 
 
 - no UI tools, but deep interaction with the target app functionality
-- beautiful UI tools, but all you can do is basic stuff, like open and close documents.
+- beautiful UI tools, but being limited in what you can do.
 
 I'd choose option #1. 
 
-At the moment, we're getting option #2. We can now make beautiful UIs but there is not much you can automate.
+At the moment, we're getting option #2. 
 
 ## ExtendScript: on life support
 
