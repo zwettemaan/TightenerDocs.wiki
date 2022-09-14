@@ -8,9 +8,9 @@ https://coppieters.nz/?p=525
 
 # What is Tightener?
 
-Tightener is 'automation glue'. 
+Tightener is 'automation glue'. It provides multiple methods of exchanging data, messages, and controlling scripts between two or more 'nodes', either on the same computer or optionally across a network or across 'the cloud'.
 
-It helps scripting various applications by adding a standardized API to a range of apps. 
+It helps scripting various applications by adding a standardized API to a range of apps.  
 
 This API is independent of the application being controlled or the scripting language being used for controlling the apps.
 
