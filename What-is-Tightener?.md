@@ -139,3 +139,4 @@ The necessary network communication layer can be added by setting up two Tighten
 
 These gateway nodes can be written in any language (e.g. Node/JS). 
 
+![Tightener Bus](https://user-images.githubusercontent.com/3396477/190031414-28f76a4b-03b4-49a3-aebe-c872b0ee7d39.png)
