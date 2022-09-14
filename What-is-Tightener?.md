@@ -60,7 +60,7 @@ What's worse: the tools that I _do_ use are neglected and have fallen by the way
 
 ## UI is not my prime concern
 
-Adobe is hard at work building UXP (User Experience Platform). 
+Adobe is hard at work building UXP (User Extensibility Platform). 
 
 UXP is very cool and all that, but it is heavy on the user interface end and light when it comes to automating app core functionality.
 
