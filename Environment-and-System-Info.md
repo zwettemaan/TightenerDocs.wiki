@@ -20,7 +20,7 @@ echo ${TIGHTENER_VERSION}
 
 Example .bat script (Windows):
 ```
-@ECHO OFF
+@ECHO off
 FOR /f %%A IN ('evalTQL "sysInfo().version"') DO SET TIGHTENER_VERSION=%%A
 ECHO %TIGHTENER_VERSION%
 ```
