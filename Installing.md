@@ -38,7 +38,7 @@ This is a placeholder - you should replace the string `localhost` with a meaning
 
 Tightener uses a single, monolithic .INI file to configure all computers that interact within the Tightener network. 
 
-If you wanted to create a `config.ini` file that could be distributed to multiple computers , then `TIGHTENER_CONFIG_NODE_NAME` can be used to help select workstation-specific entries within the shared config file.
+If you wanted to create a `config.ini` file that could be distributed to multiple computers , then `TIGHTENER_CONFIG_NODE_NAME` can be used to help pick workstation-specific entries within the shared config file.
 
 ## Linux
 
@@ -70,7 +70,7 @@ This is a placeholder - you should replace the string `localhost` with a meaning
 
 Tightener uses a single, monolithic .INI file to configure all computers that interact within the Tightener network. 
 
-If you wanted to create a `config.ini` file that could be distributed to multiple computers , then `TIGHTENER_CONFIG_NODE_NAME` can be used to help select workstation-specific entries within the shared config file.
+If you wanted to create a `config.ini` file that could be distributed to multiple computers , then `TIGHTENER_CONFIG_NODE_NAME` can be used to help pick workstation-specific entries within the shared config file.
 
 ## Windows
 
@@ -86,5 +86,5 @@ This is set to a `localhost` placeholder - you should replace the string `localh
 
 Tightener uses a single, monolithic .INI file to configure all computers that interact within the Tightener network. 
 
-If you wanted to create a `config.ini` file that could be distributed to multiple computers , then `TIGHTENER_CONFIG_NODE_NAME` can be used to help select workstation-specific entries within the shared config file.
+If you wanted to create a `config.ini` file that could be distributed to multiple computers , then `TIGHTENER_CONFIG_NODE_NAME` can be used to help pick workstation-specific entries within the shared config file.
 
