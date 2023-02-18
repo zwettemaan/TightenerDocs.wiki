@@ -45,7 +45,9 @@ To initialize a new config, or reset the current config to factory settings, you
 copyConfig
 ```
 
-This command will copy a template `config.ini` from `.../Config/config.ini` to the correct location
+This command will copy a template `config.ini` from `.../Config/config.ini` to the correct location.
+
+It's not an exact copy - `copyConfig` will prepend some local configuration info to the active `config.ini`
 
 ## Modifying config.ini
 
