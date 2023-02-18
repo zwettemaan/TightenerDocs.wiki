@@ -39,7 +39,7 @@ For Windows, amend the file:
 
 ## Initialize config.ini
 
-To initialize a new config, you can issue the command
+To initialize a new config, or reset the current config to factory settings, you can issue the command
 
 ```
 copyConfig
