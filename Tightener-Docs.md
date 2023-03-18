@@ -33,3 +33,5 @@
 ## Roadmap
 
 [Roadmap](https://github.com/zwettemaan/TightenerDocs/issues?q=is%3Aissue+is%3Aopen+Feature+in%3Atitle)
+
+## Tagging, Metrics and Licensing
