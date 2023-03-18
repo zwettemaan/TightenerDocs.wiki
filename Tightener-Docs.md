@@ -36,4 +36,4 @@
 
 ## Tagging, Metrics and Licensing
 
-[Tagging](Tagging)
+[Tagging and Metrics](Tagging-and-Metrics)
