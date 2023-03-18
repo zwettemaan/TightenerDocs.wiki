@@ -18,7 +18,17 @@ To accomplish this, there is a centralized Tightener Repository on the internet.
 
 In order to reduce the attack surface available to hackers, this repository does not contain any useful data. 
 
-All it stores are hashes/GUIDs. All it can do is verify that a certain hash is present in the repository, or not.
+All it stores are hashes/GUIDs, dates, and validity states. 
+
+The repo can verify that a certain hash is present in the repository, what it's state value is, and when it was added to the repo, and when it was last accessed.
+
+Hashes table: hash (guid string), state (int), last access date (date), date added (date)
+
+state = 1: valid
+state = 0: invalid
+
+Public keys: the repo also contains public keys, keyed by a user hash
+
 
 ### Example
 
@@ -48,14 +58,46 @@ We cannot scan or list out the table and get an overview of users and computers 
 
 ## Computer GUIDs
 
-Once a GUID is associated with a certain computer or virtual machine it remains associated with that computer.
+Once a GUID is associated with a certain computer or virtual machine it remains associated with that computer forever.
 
-The reverse is not true: one particular computer can have more than one GUID associated with it.
+The reverse is not true: one particular computer will get more than one GUID associated with it as time passes.
 
-However, only one of those GUIDs is 'current' - all other GUIDs are invalid. They remain associated (so we know that the computer has a particular GUID in the past), but only one of the GUIDs is valid.
+Only one of those GUIDs is 'current' - all other GUIDs are invalid. 
+
+They remain associated with the machine (so we know that the machine was tied to a particular GUID in the past), but are seens as 'previous GUID, now invalid'.
 
 Tightener will assign a random GUID to a new computer or virtual machine and register this GUID into the Tightener repository.
 
-In the local storage of the computer, it will also store a creation hash. It will 
+localStateHash = hash(local situation data: user name, Ethernet card address, IP address, location data,...) 
 
-If a computer already has a GUID, Tightener will occasionally verify this GUID
+The idea is that localStateHash is somewhat 'brittle' and changes if there is an indication the machine might not be the same machine any more (e.g. virtual clone: if the IP address changes, the GUID changes).
+
+LOCAL:
+  curGUID
+  lastPingDate
+
+REPO: 
+   hash(curGUID + localStateHash), lastPingDate
+
+If a computer already has a GUID, Tightener will occasionally verify this GUID: calculate the hash(curGUID + localStateHash) and ping the repo.
+
+Things that might happen:
+
+Computer changes, so localStateHash changes -> pinging the repo fails.
+
+Computer is cloned -> two machines will have the same GUID. They might still retain the same localStateHash.
+
+Computer A consults the repo and pings the curGUID with the lastPingDate. 
+
+If curGUID is not registered, the repo tells computer A the GUID is invalid.
+
+If the lastPingDate does not match, the repo invalidates the GUID (state = 0), and tells computer A the GUID is invalid.
+
+If lastPingDate does match, the repo updates the lastPingDate and returns the info back to Computer A. Computer A registers the updated lastPingDate from the repo. The GUID is valid
+
+If the GUID was invalid, a new GUID is created and registered with the repo. 
+
+## Capability files
+
+Signed JSON file, plain text. This file is human readable, but provable valid because it contains a signature that can be verified against the signer's public key.
+
