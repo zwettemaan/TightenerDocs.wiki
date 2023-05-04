@@ -4,12 +4,13 @@ Tightener relies on a good hashing algorithm which can consume data and spits ou
 
 In the Tightener eco-system, when we talk about GUIDs we might either talk randomly generated GUIDs or calculated hashes in GUID format.
 
-Terminology:
+GUID types:
 
 - machine GUID
 - local GUID
 - hardware GUID
 - allowance GUID
+- user GUID
 
 ## Tightener repository
 
@@ -19,7 +20,7 @@ The server contains very little data. All it stores are GUIDs and relations betw
 
 No personal information is stored: no names, passwords, allowances, licenses...
 
-The Tightener repository contains the following tables:
+The Tightener repository contains just the following tables:
 
 machines:
   machineGUID
@@ -30,6 +31,10 @@ allowances:
   allowance GUID
   machine GUID
 
+ownership:
+  allowance GUID
+  user GUID
+
 ## Machine GUID
 
 To work in the Tightener context, a computer needs a stable, globally unique GUID. 
@@ -38,11 +43,39 @@ This will be called a 'machine GUID'.
 
 The machine GUID must be unique, and will be fairly stable. 
 
-A machine GUID can be forcibly change due to special circumstances.
+A machine GUID can be forcibly changed due to special circumstances.
 
-For example, cloning a virtual computer, or restoring an older image backup onto replacement hardware. 
+For example, cloning a virtual computer, or restoring an older image backup onto replacement hardware - the cloned machine will be forced to accept a new machine GUID.
 
-Any 'alter ego' will be assigned a new machine GUID.
+## User GUID
+
+A user GUID is calculated as a hash of a JSON file. There should be no lookup table that links user GUID back to user info.
+
+The user can generate a JSON file
+
+userInfo:
+{ 
+  ...user info...
+  salt: a random GUID
+  shadowGUID: shadowGUID
+}
+
+
+
+```
+{
+   passwordhash: a hash of the (user's password + userGUID)
+   userGUID: a hash of the userInfo   
+   userInfo: {
+... some user info - name,address, phone number...
+... some random salt ...
+   }
+}
+```
+
+Only someone who knows the password can make the passwordhash match.
+
+These files are stored on the user's computer and possibly by a commercial partner. This info is not stored in the Tightener repository.
 
 ## Hardware GUID
 
@@ -62,21 +95,25 @@ No issues occur even if there is a non-negligible chance that two computers have
 
 Each computer will be represented by two randomly generated GUID: a local GUID and a machine GUID.
 
-Machine GUID are permanent in normal circumstances. Once assigned to a computer, they remain associated with that computer even when the hardware GUID or local GUID changes. 
+Machine GUID are permanent in most circumstances. 
 
-In some edge cases, a machine might be forced to give up its hardware GUID and can be assigned a new one.
+Once assigned to a computer, they remain associated with that computer even when the hardware GUID or local GUID change. 
 
-Local GUID are impermanent. Each time a config change gets detected through a hardware GUID change, a new local GUID will be generated.
+In some edge cases, a machine might be forced to give up its hardware GUID and will be assigned a new one.
 
-When a computer starts using Tightener, it initializes the following variables from a preferences file:
+Local GUID are impermanent. Each time a config change gets detected by way of a hardware GUID change, a new local GUID will be generated.
 
-- `previousLocalGUID` 
-- `previousRepoTimestamp`
-- `previousHardwareGUID`
+When a computer starts using Tightener, it initializes the following variables from a preferences file (if any):
 
-The following scenarios can play out:
 ```
-hardwareGUID = CalculateHardwareGUID()
+prefs = readPrefs()
+previousLocalGUID = prefs.localGUID
+previousRepoTimestamp = prefs.repoTimestamp
+previousHardwareGUID = prefs.hardwareGUID
+```
+
+```
+hardwareGUID = RecalculateHardwareGUID()
 if (! previousLocalGUID) {
     localGUID = NewRandomGUID()
 } 
@@ -88,14 +125,17 @@ else {
 }
 ```
 
+In words, this pseudocode means: 'unless the hardwareGUID changes, retain the existing localGUID'.
+
 Then the computer will send a message to the Tightener repository with the following data:
 ```
 (previousLocalGUID, previousRepoTimestamp, localGUID)
 ```
 
-The repository will perform a look up in the machines table.
+The repository will perform a look up in the machines table. On the repository the following pseudocode executes:
+
 ```
-machineRecord = findMachine(localGUID);
+machineRecord = findMachineRecord(localGUID);
 
 if (machineRecord)
     if (machineRecord.timestamp != previousRepoTimestamp) {
@@ -108,33 +148,45 @@ newRepoTimestamp = now()
 if (! machineRecord) {
 
     machineGUID = NewRandomGUID()
-    appendMachine(
-    { 
-        localGUID: localGUID,
-        timestamp: newRepoTimestamp,
-        machineGUID: machineGUID
-    })
-
+    localGUID = NewRandomGUID()
+    appendMachineRecord(
+        localGUID,
+        { 
+            timestamp: newRepoTimestamp,
+            machineGUID: machineGUID
+        }
+    )
+}
 else {
+
     machineGUID = machineRecord.machineGUID
-    updateMachine(localGUID,
+    updateMachineRecord(
+        localGUID,
         { 
             timestamp: newRepoTimestamp,
         })
     )
 }
+
 sendReply({
-    timestamp: newRepoTimestamp,
-    machineGUID: machineGUID
+    localGUID: localGUID,
+    timestamp: newRepoTimestamp
 })
 
 ```
 
-The computer receives these and saves the data provided to the preferences file:
+The computer receives this localGUID (which might differ from the value it sent), and time stamp and saves them to the preferences file:
 
-- `localGUID` 
-- `newRepoTimestamp`
-- `hardwareGUID`
+```
+localGUID = reply.localGUID
+repoTimestamp = reply.timestamp
+
+prefs.localGUID = localGUID
+prefs.repoTimestamp = repoTimestamp
+prefs.hardwareGUID = hardwareGUID
+
+savePrefs(prefs)
+```
 
 ## Allowance slots
 
@@ -148,6 +200,12 @@ The details of the JSON file are not determined by Tightener.
 
 In this JSON file, they will then also store an allowance GUID, and then 'seal' the JSON file by hashing and electronically signing it. 
 
-This allowance file can then be handed to the second party. Tightener can verify that this file is genuine by checking the hash and the signature. 
+They can register this the allowance file hash in the Tightener repo.
 
-When the software needs to verify that something is allowed, it will read the JSON file, extract the allowance GUID as well as the machine GUID and check with the repo whether these two GUIDs are linked.
+This allowance file can then be handed to the second party. 
+
+Tightener can verify that this file is genuine by checking the hash and the signature. 
+
+When the software needs to verify that something is allowed, it will read the JSON file, extract the allowance GUID, and send the local GUID and the allowance GUID to the repo. The repo then responds with true or false if the allowance is linked to the machine.
+
+If the allowance has not been used yet, the machine becomes associated with it. 
