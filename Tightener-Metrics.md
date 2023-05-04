@@ -51,29 +51,16 @@ For example, cloning a virtual computer, or restoring an older image backup onto
 
 A user GUID is calculated as a hash of a JSON file. There should be no lookup table that links user GUID back to user info.
 
-The user can generate a JSON file
+The user can generate a JSON file and a password
 
 userInfo:
 { 
   ...user info...
-  salt: a random GUID
-  shadowGUID: shadowGUID
+  ...random salt...
 }
 
+password: ....
 
-
-```
-{
-   passwordhash: a hash of the (user's password + userGUID)
-   userGUID: a hash of the userInfo   
-   userInfo: {
-... some user info - name,address, phone number...
-... some random salt ...
-   }
-}
-```
-
-Only someone who knows the password can make the passwordhash match.
 
 These files are stored on the user's computer and possibly by a commercial partner. This info is not stored in the Tightener repository.
 
