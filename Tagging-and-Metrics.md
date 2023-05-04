@@ -101,3 +101,142 @@ If the GUID was invalid, a new GUID is created and registered with the repo.
 
 Signed JSON file, plain text. This file is human readable, but provable valid because it contains a signature that can be verified against the signer's public key.
 
+----
+
+## Features
+
+### GUIDs and hashes
+
+Tightener relies on a good hashing algorithm which can consume data and spits out an 128-bit hash. These hashes are treated like they are GUIDs. 
+
+In the Tightener eco-system, when we talk about GUIDs we might either talk randomly generated GUIDs or calculated hashes in GUID format.
+
+### Computer GUID
+
+To work in the Tightener context, a computer needs a unique GUID.
+
+This GUID must be unique, but not necessarily stable. 
+
+Due to changes in internal or external circumstances, a computer might receive a different GUID.
+
+As time goes, a computer will typically cycle through multiple GUIDs.
+
+No two computers will ever be allowed to have the same GUID.
+
+### Hardware GUID
+
+Tightener can calculate a Hardware GUID for the computer it is running on.
+
+The Hardware GUID is **not** used to identify computers. The only purpose of the Hardware GUID is to detect a possible configuration difference in the computer or its surroundings. 
+
+The Hardware GUID does not need to be globally unique. 
+
+This calculated GUID is a hash that combines a bunch of external factors: Ethernet MAC address, RAM size, computer name, operating system and version,... 
+
+These external factors are chosen to be somewhat stable (i.e. changes occur in time spans of months, weeks or days).
+
+In case we only were to select very few external factors to feed into the hash, there is a chance that two computers have the same Hardware GUID, and that is not a problem.
+
+### Assigning Computer GUIDs
+
+Each computer will be represented by two random GUID: a local GUID and a repo GUID.
+
+- current local GUID
+- current repo GUID
+- timestamp of registration of the local GUID into repo
+
+The repo GUID are permanent: once they are assigned to a computer, they remain associated even when the hardware GUID changes.
+
+The local GUID are impermanent: each time a config change is detected because the hardware GUID changes, a new local GUID will be generated.
+
+If a computer starts up without a local GUID, it is assigned a brand new local GUID.
+
+Each time a computer's hardware GUID changes, it is be assigned a new local GUID.
+
+When the computer gets a new local GUID, it will contact the Tightener repository, and send the following data:
+
+- previous local GUID (can be empty) 
+- timestamp of registration of the previous local GUID into repo    
+- new local GUID    
+
+The repository will look up the previous local GUID. 
+
+If this previous local GUID can be found in the repo, the repo can determine the associated repo GUID of the computer.
+
+If the previous local GUID cannot be found in the repo, then a new repo GUID is created by the repo and a new record is added to the database.
+
+The repo now updates the local GUID in its tables, and sends a message to the computer containing the timestamp of registration and the repo GUID.
+
+### Scenarios
+
+1) A new computer
+
+A new computer has no GUID yet, so the message it sends to the repo only contains the new local GUID.
+
+The repo creates a new repo GUID for the computer and registers the local GUID and the repo timestamp.
+
+The repo replies to the computer with the repo timestamp and the repo GUID.
+
+The computer now knows it repo GUID, which is stable and will remain the same over time.
+
+The computer stores the repo GUID and the timestamp for the next time round.
+
+2) A computer where the hardware changes
+
+The hardware GUID changes, and the computer sends a new local GUID to the server, along with the old local GUID and the repo timestamp.
+
+The repo searches for a matching record. 
+
+If no record can be found, a new record with a new repo GUID is created.
+
+If the record can be found, the existing record is updated with the new local GUID, and the repo now knows the computer's repo GUID.
+
+The repo replies to the computer with the repo timestamp and the repo GUID.
+
+The computer verifies the repo GUID. 
+
+If the repo GUID does not match, something is wrong, and we treat the computer as a new computer and start over.
+
+If all is well, the computer stores the timestamp for the next time round.
+
+3) A computer starts up and does a verification (e.g. once a day, once a week,...)
+
+The hardware GUID has not changed. The computer sends its existing local GUID to the server along with the last repo timestamp.
+
+The repo searches for a matching record (both local GUID and timestamp must match). 
+
+If no record can be found, a new record with a new repo GUID is created.
+
+If the record can be found, the existing record is updated with the current timestamp.
+
+The repo replies to the computer with the repo timestamp and the repo GUID.
+
+The computer verifies the repo GUID. 
+
+If the repo GUID does not match, something is wrong, and we treat the computer as a new computer and start over.
+
+If all is well, the computer stores the timestamp for the next time round.
+
+3) A second, cloned computer starts up (e.g. a virtual machine clone, or a restored backup)
+
+The hardware GUID has not changed. The computer sends its existing local GUID to the server along with the repo timestamp.
+
+The repo searches for a matching record. No matching record can be found - the timestamp on the repo has been updated by the first cloned computer.  
+
+A new record with a new repo GUID is created.
+
+The repo replies to the computer with the repo timestamp and the repo GUID.
+
+The computer stores the new repo GUID and the timestamp for the next time round.
+
+## Allowance slots
+
+The repo has a table with allowance slots. Each such slot is identified by a random GUID. 
+
+There is a table that stores records with an allowance GUID and a repo GUID. These records associate a computer with an allowance.
+
+
+
+
+
+
