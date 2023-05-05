@@ -21,7 +21,7 @@ Private entity key
 Public entity key
 
 ## capability
-
+```
 {
    receiver: {
        entityGUID: entityGUID,
@@ -32,7 +32,7 @@ Public entity key
        signature: signature of this capability data (minus signature)
    }   
 }
-
+```
 ## capabilityGUID
 
 hash(capability)
