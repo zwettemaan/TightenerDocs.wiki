@@ -50,6 +50,7 @@ capabilities:
    issuerEntityGUID
    capabilityGUID
    machineGUID
+   timestamp
 ```
 
 ```
@@ -208,16 +209,20 @@ The computer now has a valid localGUID.
 
 The computer is not aware of its machineGUID - only the repo knows what that is.
 
-## Story: some capability is needed
+# Story: some capability is needed
 
 The computer has a local capability file which could provide the needed capability. 
 
-The computer verifies the signature of the embedded issuerGUID with the repo.
+The computer verifies the signature of the embedded issuerGUID agains the public key in the repo.
 
 The computer compares the userGUID with the consumerEntityGUID of the local capability file.
 
 The computer now sends the capabilityGUID and its localGUID to the repo.
 
-The repo determines the machineGUID, and checks whether the capabilities table has a record (capabilityGUID, machineGUID).
+The repo determines the machineGUID from the localGUID, and then checks whether the capabilities table has a record (capabilityGUID, machineGUID). If not it checks for a record (capabilityGUID, empty), and if found, stores the machineGUID in the record.
 
-If the entry is available, the capability is granted.
+If the entry is available, the capability is granted. 
+
+If the entry is not available, the capability is denied.
+
+If the capabilityGUID is available but associated with a different machineGUID, the user is warned, and if the timestamp on record is sufficiently old, the machineGUID is replaced and the capability is granted.
