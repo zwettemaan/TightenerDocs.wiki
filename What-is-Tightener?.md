@@ -8,11 +8,15 @@ https://coppieters.nz/?p=525
 
 # What is Tightener?
 
-Tightener is 'automation glue'. It provides multiple methods of exchanging data, messages, and controlling scripts between two or more 'nodes', either on the same computer or optionally across a network or across 'the cloud'.
+Tightener is 'automation glue'. 
 
-It helps scripting various applications by adding a standardized API to a range of apps.  
+It is not functional in its own right - you use Tightener to make it easier to build software.
 
-This API is independent of the application being controlled or the scripting language being used for controlling the apps.
+Tightener helps with many aspects of software development: activation and licensing, metrics, data exchange between disparate systems,...
+
+It helps automating various applications by adding a standardized API to a range of apps.  
+
+This API is independent of the application being controlled, or the scripting language being used for controlling the apps.
 
 The apps being controlled can be anything, including Adobe Creative Cloud® apps like InDesign® or Illustrator®.
 
@@ -41,8 +45,14 @@ Tightener:
 - does not dictate what user interface framework (if any) you should use
 - is not limited to a small set of apps
 - is easy to integrate because it has no external dependencies
+- does not dictate how you want to handle licensing
+- does not dictate how to handle payments from your users
 
-To embed Tightener into a native app, all you need is a standard C++ 11 compiler with the Standard C++ library. There are also various DLL versions of Tightener, which can be linked into third party programs.
+To embed basic Tightener into a native app, all you need is a standard C++ 11 compiler with the Standard C++ library. Basic Tightener is fully self-contained, but it does not provide the activation/licensing features.
+
+There is an larger version of Tightener which also handles activation/licensing features. In order to handle the cryptography and communications needed to do this, it uses OpenSSL, zlib, and libCURL.
+
+There are also various DLL versions of Tightener, which can be linked into third party programs.
 
 Tightener can easily be integrated into any environment that offers C or C++ bindings. This includes Adobe Creative Cloud applications, QuarkXPress,...
 
@@ -50,30 +60,21 @@ The target audience for this project is wide: on one extreme of the scale, I wan
 
 # Why Tightener
 
-Tightener came about because I wanted to solve a number of glaring issues in Adobe's strategy for automating its Creative Cloud apps.
+Tightener came about because I had a number of issues with Adobe's strategy for automating its Creative Cloud apps.
 
-From my perspective, with the kind of work I do, Adobe has been tone-deaf for many years.
+Remember the days when scripting Adobe apps didn’t require a CS degree? When people with a passion for printing, photography, or design could just jump in and start scripting? 
 
-They do what they do, but none of the new stuff they're creating is relevant for my line of work. 
+Those days seem far gone with the advent of UXP and UXPScript.
 
-What's worse: the tools that I _do_ use are neglected and have fallen by the wayside.
+That’s where Tightener steps in. I'm gradually winding back the clock, making scripting approachable again, especially for those who have the domain knowledge and the know-how but don’t feel compelled to get a degree in computer science as well.
 
-## UI is not my prime concern
+Tightener is a toolbox for developers, easing everything from script writing to monetization, from inter-app communication to usage tracking. 
 
-Adobe is hard at work building UXP (User Extensibility Platform). 
+For small developers and not-for-profit, Tightener is free. 
 
-UXP is very cool and all that, but it is heavy on the user interface end and light when it comes to automating app core functionality.
+It is all about empowering small developers, handling the nitty-gritty of activations and metrics, so the developer can focus on what they do best.
 
-For the kind of work I do, UXP is less relevant.
-
-If I had the choice between 
-
-- no UI tools, but deep interaction with the target app functionality
-- beautiful UI tools, but being limited in what you can do.
-
-I'd choose option #1. 
-
-At the moment, we're getting option #2. 
+The goal is to make small developers successful.
 
 ## ExtendScript: on life support
 
@@ -81,13 +82,9 @@ ExtendScript offers us a usable way to access the various document DOMs, but Ext
 
 The available tools are suffering from neglect and one by one, they become unusable.
 
-And then there are the endless breaking changes.
-
-All too often, I have to urgently fix problems caused by breaking changes by Adobe.
-
 ## Between a rock and a hard place
 
-I think we will soon be in a situation where the old does not work any more, and the new does not work yet.
+I fear we will soon be in a situation where 'the old' does not work any more, and 'the new' does not work well enough yet.
 
 That’s called ‘being between a rock and a hard place’.
 
@@ -113,7 +110,7 @@ What language you use, what IDE you use, what debugger you use... should all be 
 
 ## No External Dependencies
 
-Tightener has been built _without_ external dependencies. All you need is a C++ 11 compiler and the standard C++ library.
+Basic Tightener has been built without external dependencies. All you need is a C++ 11 compiler and the standard C++ library.
 
 The aim is to make integrating Tightener into any plug-in code easy, and not cause any 'dependency hell'.
 
@@ -133,9 +130,9 @@ Updating a plugin involves not just compiling against an updated InDesign SDK bu
 
 Another recurring concern is connectivity. We often need to automate ‘across’ a network wire.
 
-Tightener, at the lower levels of functionality has no network capability, on purpose. 
+Basic Tightener has no network capability, on purpose. 
 
-Instead it does offer the tools to easily add communication between multiple Tightener nodes on multiple computers.
+Instead it offers the tools to easily add communication between multiple Tightener nodes on multiple computers.
 
 The necessary network communication layer can be added by setting up two Tightener-enabled gateway nodes that know how to interact over the network.
 
