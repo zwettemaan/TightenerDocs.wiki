@@ -24,7 +24,7 @@ The controlling scripts could be written in any language: JavaScript, Python, PH
 
 Example use cases:
 
-- A scripter writing simple scripts wanting to protect and monetize their scripts without having to deal with a complicated app store.
+- A scripter wanting to protect and monetize their scripts without having to deal with a complicated app store.
 
 - A Node/JS or PHP-based web server needing to integrate with InDesign Server for renderings.
 
