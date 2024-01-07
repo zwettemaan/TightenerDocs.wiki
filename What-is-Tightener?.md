@@ -66,7 +66,7 @@ Remember the days when scripting Adobe apps didn’t require a CS degree? When p
 
 Those days seem far gone with the advent of UXP and UXPScript.
 
-That’s where Tightener steps in. I'm gradually winding back the clock, making scripting approachable again, especially for those who have the domain knowledge and the know-how but don’t feel compelled to get a degree in computer science as well.
+That’s where Tightener comes in. I'm gradually winding back the clock, making scripting approachable again, especially for those who have the domain knowledge and the know-how but don’t feel compelled to get a degree in computer science as well.
 
 Tightener is a toolbox for developers, easing everything from script writing to monetization, from inter-app communication to usage tracking. 
 
