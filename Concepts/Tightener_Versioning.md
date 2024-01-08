@@ -1,1 +1,0 @@
-# XojoTightener.xojo_plugin
