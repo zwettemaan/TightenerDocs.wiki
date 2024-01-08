@@ -52,7 +52,7 @@ To embed basic Tightener into a native app, all you need is a standard C++ 11 co
 
 There is an larger version of Tightener which also handles activation/licensing features. In order to handle the cryptography and communications needed to do this, it uses OpenSSL, zlib, and libCURL.
 
-There are also various DLL versions of Tightener, which can be linked into third party programs.
+There are  various DLL versions of Tightener, which can be linked into third party programs.
 
 Tightener can easily be integrated into any environment that offers C or C++ bindings. This includes Adobe Creative Cloud applications, QuarkXPress,...
 
