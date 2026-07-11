@@ -1,12 +1,12 @@
-# The Tightener API
+# Tightener Architecture
 
-Tightener provides the low-level ‘glue’ to communicate between nodes. These nodes can run on Mac, Windows or Linux.
+Tightener provides the low-level glue for communication, orchestration, and object model access between nodes. A node can be a native application, plug-in, command-line tool, gateway, scripting bridge, or hosted runtime.
 
-The Tightener API is like Adobe Bridge (the protocol, not the application).
+The architecture borrows ideas from Adobe BridgeTalk, AppleEvents, Node/JS, Python, and DOM selector/query systems, but the goal is smaller and more controlled: reliable creative-app orchestration without depending on a fragile external scripting runtime.
 
-For the Tightener project I've borrowed ideas from Adobe Bridge, AppleEvents, Node/JS, Python...
+Tightener is written in plain C++ 11. The basic core is intentionally dependency-light and can be compiled into standalone apps and plug-ins. Larger builds may add curated native dependencies for networking, crypto, packaging, or licensing support.
 
-Tightener is written in plain C++ 11, and has no external dependencies. It can be compiled into standalone apps and into plug-ins.
+Private implementation, deployment, registry, and build-worker details belong in private project documentation. This public architecture page describes the shape of the system, not private infrastructure.
 
 ![Tightener Bus Complete](https://user-images.githubusercontent.com/3396477/190253672-29e4c6fd-4489-44cf-9a5f-02ed01261a6c.png)
 
@@ -19,19 +19,27 @@ Each application, process, or plugin which embeds the Tightener API is called a 
 
 One app could host multiple Tightener nodes - e.g. InDesign could have multiple Tightener-enabled plug-ins and each one would be a separate Tightener node.
 
-Scripts are written in whatever language we desire, and use ‘their’ Tightener node to communicate with the app or plug-in nodes.
+Scripts can be written in TQL, ExtendScript, UXP JavaScript, Python-facing tooling, Xojo, command-line wrappers, or another host language. They use their local Tightener node to communicate with app or plug-in nodes.
 
-The Tightener API allows message passing between nodes by way of unidirectional IPC/named pipes.
+The Tightener API allows message passing between nodes. Local communication uses OS-level IPC/named-pipe style mechanisms. Remote communication is handled by gateway nodes and related infrastructure.
 
-For two Tightener nodes to interact directly, they need to be on the same computer.
+For two Tightener nodes to interact directly through local IPC, they need to be on the same computer.
 
-Remote nodes cannot interact directly because Tightener has no networking functionality. 
+Remote interaction is routed through Tightener-enabled gateway nodes. The core runtime should not force one networking strategy on every host; gateways provide the network bridge appropriate for the deployment.
 
-For remote nodes to interact, we need to set up two or more _gateway nodes_. These nodes handle the connection between the two computers. 
+For remote nodes to interact, two or more gateway nodes handle the connection between computers.
 
-Tightener can use these _gateway nodes_, but it does not know _how_ these nodes work their magic and get the data across.
+Tightener can use these gateway nodes without every embedded host needing to know the private details of transport, deployment, or discovery.
 
-Tightener can be integrated into applications, plug-ins, Node/JS scripts, Python scripts... and once it is integrated it allows nodes to interact via message passing.
+Tightener can be integrated into applications, plug-ins, Node/JS scripts, Python-facing tools, Xojo tools, and command-line processes. Once integrated, nodes interact via message passing and TQL/data requests.
+
+## TQL In The Architecture
+
+TQL is the built-in language for asking a node to do useful work near the object model it owns. Instead of making hundreds of small remote property requests, a caller can send a compact TQL expression/script to the target node and receive a structured result.
+
+This is especially important for InDesign automation. An InDesign node can expose the InDesign object model to TQL, evaluate a query locally, and return data or error values to the caller.
+
+See [TQL](TQL) and the [TQL Master Document](../TightenerDocs/TQL_Master.md).
 
 ## One Named Pipe Per Node
 
@@ -71,7 +79,7 @@ If and when the missing node is restarted later on, this pipe will be re-created
 
 Each Tightener node embeds one or more 'services'. 
 
-Tightener does not use multi-threading. Tightener services are cooperative multitaskers. 
+Tightener services are cooperative multitaskers. Long operations are split into tasks and yield at known points. This avoids forcing script authors to deal with locks or thread synchronization and keeps host applications responsive.
 
 Interaction between Tightener nodes is implemented by message passing between services. 
 

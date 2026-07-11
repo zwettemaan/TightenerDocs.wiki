@@ -1,39 +1,65 @@
-# Tightener Documentation
+# Tightener Documentation Index
 
-## Installing
+This wiki is the map. The detailed notes live across `TightenerDocs`, per-project `README` files, and per-project `Tightener_Overview_*.md` files.
 
-[Installing](Installing)
+Some project docs are private. The public wiki can point to the existence and purpose of those projects, but private implementation, build, deployment, registry, licensing, and secrets details should stay in private project documentation.
 
-## Removing
+## Wiki Pages
 
-[Removing](Removing)
+- [Home](Home)
+- [What is Tightener?](What-is-Tightener%3F)
+- [Tightener Architecture](Tightener-Architecture)
+- [Tightener Repository and Component Roadmap](Tightener-Repository)
+- [TQL](TQL)
+- [Installing](Installing)
+- [Removing](Removing)
+- [Configuring](Configuring)
+- [config.ini](config-ini)
+- [Commands](Commands)
+- [Command Line Switches](Tightener-Command-Line-Switches)
+- [Environment and System Info](Environment-and-System-Info)
+- [Cookbook](Cookbook)
 
-## Configuring
+## Canonical Docs In The Workspace
 
-[Quick and Dirty Config](Configuring)    
-[The config.ini file](config-ini)
+- `TightenerDocs/OVERVIEW.md`: broad repository/build overview.
+- `TightenerDocs/TQL_Master.md`: working master document for TQL philosophy, syntax, quirks, and roadmap.
+- `TightenerDocs/CurrentRelease/README.md`: release-facing docs.
+- `TightenerDocs/CurrentRelease/SampleScripts`: sample `.tql`, `.jsx`, and `.idjs` scripts.
+- `TightenerDocs/Tightener_CooperativeMultiThreading.md`: cooperative threading/task architecture.
+- `TightenerDocs/Tightener_CommandLineTools.md`: command-line tooling.
+- `TightenerDocs/RELEASE_TESTING_SYSTEM.md`: release testing system.
+- `Tightener/Docs`: implementation notes for the core runtime.
+- `InDesignTightener/Docs`: InDesign SDK/update notes.
 
-## Cookbook
+## Per-Project Overview Files
 
-[Cookbook](Cookbook)
+Many top-level projects have a `Tightener_Overview_*.md` file. These are useful as quick project briefs:
 
-## Commands
+- `Tightener/Tightener_Overview_Tightener.md`
+- `InDesignTightener/Tightener_Overview_InDesignTightener.md`
+- `TightenerDLL/Tightener_Overview_TightenerDLL.md`
+- `TightenerGW/Tightener_Overview_TightenerGW.md`
+- `PluginInstaller/Tightener_Overview_PluginInstaller.md`
+- `TightenerRegistry/Tightener_Overview_TightenerRegistry.md`
+- `ActivePageItems/Tightener_Overview_ActivePageItems.md`
+- `CRDT_ES/Tightener_Overview_CRDT_ES.md`
+- `CRDT_UXP/Tightener_Overview_CRDT_UXP.md`
+- `TextExporter5/Tightener_Overview_TextExporter5.md`
+- `TextExporter6/Tightener_Overview_TextExporter6.md`
+- `SizeLabels/Tightener_Overview_SizeLabels.md`
+- `SmokeWordStacks/Tightener_Overview_SmokeWordStacks.md`
+- `StringsAttached/Tightener_Overview_StringsAttached.md`
+- `Swimmer/Tightener_Overview_Swimmer.md`
+- `TableAxe/README.txt`
+- `Crawler/README.txt`
 
-[Commands](Commands)    
-[Command Line Switches](Tightener-Command-Line-Switches)
+## Documentation Rules Of Thumb
 
-## Environment
-
-[Environment And System Info](Environment-and-System-Info)
-
-## Targets
-
-[Targets](Targets)
-
-## Roadmap
-
-[Roadmap](https://github.com/zwettemaan/TightenerDocs/issues?q=is%3Aissue+is%3Aopen+Feature+in%3Atitle)
-
-## Tagging, Metrics and Licensing
-
-[Tagging and Metrics](Tagging-and-Metrics)
+- Use this wiki for navigation and conceptual orientation.
+- Use per-project overview files for ownership, purpose, and build surface.
+- Use `TightenerDocs/CurrentRelease` for release-user examples and sample scripts.
+- Keep TQL language design in `TightenerDocs/TQL_Master.md`; mirror stable summaries into [TQL](TQL).
+- Mark speculative or inferred behavior explicitly.
+- For private repositories, document only the public role and say that details are in private docs.
+- Do not expose private repository URLs, internal hostnames, credentials, signing/deployment procedures, or source-level private implementation details.

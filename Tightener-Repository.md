@@ -1,55 +1,172 @@
-## Machine Hash table
+# Tightener Repository and Component Roadmap
 
-hash_state, machine_register_hash, prv_machine_register_hash, last_accessed_date
+`TightenerComponents` is not a single monorepo. It is a collation folder containing many separate repositories that together make the Tightener ecosystem.
 
-## User hash table
+Some of these repositories are private, hosted either on glueco.de or in private GitHub repositories. This roadmap may name them and describe their role, but it should not publish private source details, private repository locations, credentials, internal deployment mechanics, registry schemas, signing procedures, or unreleased product internals.
 
-user_guid, public key
+The ecosystem has four big layers:
 
-## Software hash table
+1. Core runtime and node communication.
+2. Host adapters and language/tool bridges.
+3. Product packages for InDesign and other creative workflows.
+4. Build, release, registry, store, and documentation infrastructure.
 
-issuer_guid, software_guid, name, description, version
+## Core Runtime
 
-## Hashes in table:
+### `Tightener`
 
-### User
+The core C++ framework. It contains the TQL parser/evaluator, object model, cooperative task system, messages, services, event handling, serializers, coordinators, pipes, logging, utilities, and tests.
 
-This is a GUID for a particular user or entity.
+Important areas:
 
-userGUID = hash(user name + email address + password).
+- `TghParser`: TQL object model, expressions, lvalues, scopes, stored values.
+- `TghTask`: cooperative task execution and yielding work units.
+- `TghCoordinator`: local coordination and exclusive-access/thread-guard mechanics.
+- `TghMessage`, `TghService`, `TghEvent`, `TghData`: communication and service model.
+- `BuildScripts`: cross-platform build/release orchestration.
+- `Docs`: implementation notes and testing docs.
 
-The repo registers these userGUID. 
+### `TightenerExternalLibs`
 
-The validity of a userGUID can be verified by asking for the input data and re-generating the hash, then consulting the repo table for State = 1
+Curated external C/C++ dependencies used by Tightener builds, including OpenSSL, cURL, zlib, Boost, editline, and JDK-related assets. Build this before full platform builds when dependencies change.
 
-### Machine
+### `TightenerGW`
 
-Each machine in the system has a machine_guid, a randomly generated GUID. This GUID is retained locally, not stored in the repo.
+Gateway process for the Tightener network. It acts as a switchboard for local/remote node traffic and is the natural place for routing, process management, and service discovery glue.
 
-The machine also stores a last_accessed_date timestamp value which it received from the repo last time the machine_guid was verified.
+### `TightenerDLL`
 
-The machine calculates a local_hardware_hash = hash(user name, IP address, computer system info...)
+Shared library bridge for Adobe ExtendScript-style integration. It exposes native Tightener/system functionality to scripting environments that cannot do that work themselves.
 
-machine_register_hash = hash(machine_guid + local_hardware_hash)
+## Host Adapters
 
-If the machine is getting a new machine_guid, it needs to register machine_register_hash with the repository. The repository checks whether magine_register_hash already exists. If it does, it returns an error. If it does not, it will create a new record with hash_state = 1, prv_machine_register_hash = 0, last_accessed_date = now, and it returns last_accessed_date to the machine.
+### `InDesignTightener`
 
-If the machine has an existing machine_guid, the repo can verify the validity of (machine_register_hash, last_accessed_date) by looking up machine_register_hash, verifying the last_accessed_date matches and verifying the hash_state is 1. When the verification succeeds, the repo updates the last_accessed_date and returns that date to the machine for the next verification.
+Native InDesign integration. It embeds Tightener into InDesign, registers services with the InDesign SDK, implements the TQL script engine, and exposes InDesign object model nodes to TQL.
 
-If the hash_state is 0 or the last_accessed_date does not match, then the machine needs to generate a new random machine_guid, and register the new magine_register_hash with the repo.
+### `ActivePageItems`
 
-This way, each machine has a unique machine_guid which can be queried locally by a Tightener API, and a unique machine_register_hash which is retained on the repo.
+Native InDesign plug-in that extends page items with active behavior, event handling, and attached persistent/transient data. It is both a product and an important example of scriptable InDesign DOM extension.
 
-## Capability files
+### `XojoTightener`
 
-A capability file has two parts: content and verification. 
+Xojo bindings and tools, including UI, command-line gateway pieces, and IDE communication helpers.
 
-The recommended format for a capability file is JSON.
+### `TightenerPython`
 
-The content could be things like an issuer GUID, a software GUID, a user GUID, a capability (e.g. can run x machines with the software until some date),... The capability file content can encode all kinds of data, but of most interest would be to encode a software license tied to a user GUID.
+Python-facing Tightener work: migration notes, module configuration, quick references, and Python package material.
 
-The verification part is a signature of the content part which can be verified with a public key retained by the repo for the issuer GUID. 
+## TQL and Script Samples
 
-The file has two parts - a content part and a verification part. The verification part is stripped and ignored when calculating the content part hash. 
+TQL is documented in [TQL](TQL) and the fuller [TQL Master Document](../TightenerDocs/TQL_Master.md).
 
-The verification part stores a signed hash of the content part. This hash is signed with a private key owned by the third party. 
+Current sample scripts live in `TightenerDocs/CurrentRelease/SampleScripts`. They cover local/remote access, InDesign interaction, PDF generation, pings, sysinfo, license checks, TQL/ExtendScript/UXP bridges, and regression-style scenarios.
+
+Representative samples:
+
+- `hello.tql`, `hello.jsx`, `hello.idjs`
+- `idMakePDF.tql`, `idMakePDF.jsx`, `localMakePDF.tql`, `rt_makePDF.tql`
+- `localAccessInDesignAppName.tql`, `remoteAccessInDesignAppName.tql`
+- `rt_localPingInDesign.tql`, `rt_remotePingInDesign.tql`
+- `parallelScript.tql`
+- `callExtendScriptFromUXPScript.idjs`
+
+## Developer Tooling
+
+### `CRDT_ES`
+
+Creative Developer Tools for ExtendScript. Provides helper APIs, packaging/runtime support, TQL integration, and licensing hooks for ExtendScript-based workflows.
+
+### `CRDT_UXP`
+
+UXP counterpart to CRDT_ES. Targets modern Adobe UXP extension development with async APIs and Tightener ecosystem integration.
+
+### `easyScript`
+
+CEP development starter/framework. It provides templates, helper scripts, packaging/debugging support, and configuration tooling for building CEP panels with fewer external dependencies.
+
+### `ExtendPyScript`
+
+Exploratory/partially documented direction for embedding Python into ExtendScript-accessible native libraries, allowing Python automation while preserving access to host DOM objects.
+
+### `JSXGetURL`
+
+ExtendScript utility for HTTP/HTTPS/SFTP transfers, using native/libcurl capabilities where ExtendScript's own networking is too limited.
+
+## Products and End-User Packages
+
+### Native InDesign Plug-ins
+
+- `Color2Gray`: non-destructive grayscale rendering for placed images.
+- `Sudoku`: InDesign Sudoku puzzle generator.
+- `ActivePageItems`: active page item/event/data plug-in, also listed above as host infrastructure.
+
+### Scripted InDesign Tools
+
+- `Crawler`: InDesign-to-Markdown conversion infrastructure, including ID2MD packaging and metadata helper workflows.
+- `SizeLabels`: adds size labels to frames in InDesign documents.
+- `SmokeWordStacks`: scans text for stacked words/letters/hyphenations and marks them.
+- `StringsAttached`: scripted InDesign product in the Tightener package family.
+- `Swimmer`: swaps configured text patterns with small images and back.
+- `TableAxe`: table splitting/joining tool for InDesign.
+
+### Text Exporters
+
+- `TextExporter5`: CEP-based text export extension.
+- `TextExporter6`: newer successor, UXP-oriented/in progress.
+
+## Packaging, Licensing, Store, Registry
+
+### `PluginInstaller`
+
+Cross-platform Xojo application for installing `.tpkg` packages, managing activation/licensing, browsing store catalogs, and helping developers package products.
+
+### `Store`
+
+Store/catalog web application for product discovery and distribution workflows. Implementation and deployment details are private.
+
+### `TightenerMainSite`
+
+Website/backend project for the public Tightener/Rorohiko web presence.
+
+### `TightenerRegistry`
+
+Registry service for Tightener network/service discovery and licensing-related records. Implementation, schema, deployment, and operational details are private.
+
+### Private secrets repository
+
+Private secrets and signing material used by build/release automation. Public docs should only state that private operational documentation exists.
+
+### `TightenerVMs`
+
+Build VM setup notes and scripts, especially for Linux/Windows build workers coordinated from macOS.
+
+## Legacy, Support, and Miscellaneous
+
+- `ucf`: Adobe UCF packaging/signing toolkit support.
+- `IDTideChart`: product/project repository; see local README and releases.
+- `GryperLink`: Creative Developer Tools/ExtendScript package family.
+- `TextExporter5`, `easyScript`, and older CEP projects remain important where CEP is still required.
+
+## Build Orientation
+
+The main build is coordinated through `Tightener/BuildScripts`. External libraries are built separately via `TightenerExternalLibs`. Private build-worker setup, signing, deployment, and release credentials are documented in private operations docs.
+
+Typical order:
+
+1. Prepare the private build/release environment when signing or deployment is needed.
+2. Build or refresh `TightenerExternalLibs` when native dependencies change.
+3. Run the core automated build from `Tightener/BuildScripts`.
+4. Build manual product repositories individually where they are not part of the automated core build.
+5. Package scripted products as `.tpkg` for PluginInstaller distribution.
+
+More detailed build notes currently live in `TightenerDocs/OVERVIEW.md` and project-specific README/overview files.
+
+## Maintenance Notes
+
+- Keep this page as the folder-level roadmap, not a duplicate of every README.
+- Add one sentence here when a new top-level project appears.
+- Put deep implementation notes in the relevant project docs.
+- Keep private implementation and operations details in private project docs.
+- Put user-facing release samples in `TightenerDocs/CurrentRelease`.
+- Keep [TQL](TQL) and `TightenerDocs/TQL_Master.md` aligned.
