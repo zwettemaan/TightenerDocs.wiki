@@ -4,9 +4,7 @@ Tightener provides the low-level glue for communication, orchestration, and obje
 
 The architecture borrows ideas from Adobe BridgeTalk, AppleEvents, Node/JS, Python, and DOM selector/query systems, but the goal is smaller and more controlled: reliable creative-app orchestration without depending on a fragile external scripting runtime.
 
-Tightener is written in plain C++ 11. The basic core is intentionally dependency-light and can be compiled into standalone apps and plug-ins. Larger builds may add curated native dependencies for networking, crypto, packaging, or licensing support.
-
-Private implementation, deployment, registry, and build-worker details belong in private project documentation. This public architecture page describes the shape of the system, not private infrastructure.
+Tightener is written in plain C++ 11. The basic core is intentionally dependency-light and can be compiled into standalone apps and plug-ins.
 
 ![Tightener Bus Complete](https://user-images.githubusercontent.com/3396477/190253672-29e4c6fd-4489-44cf-9a5f-02ed01261a6c.png)
 
@@ -29,7 +27,7 @@ Remote interaction is routed through Tightener-enabled gateway nodes. The core r
 
 For remote nodes to interact, two or more gateway nodes handle the connection between computers.
 
-Tightener can use these gateway nodes without every embedded host needing to know the private details of transport, deployment, or discovery.
+Tightener can use these gateway nodes without every embedded host needing to know the details of transport, deployment, or discovery.
 
 Tightener can be integrated into applications, plug-ins, Node/JS scripts, Python-facing tools, Xojo tools, and command-line processes. Once integrated, nodes interact via message passing and TQL/data requests.
 

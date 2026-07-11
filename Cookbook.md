@@ -269,7 +269,7 @@ The current version of Tightener comes with three options for the main coordinat
 - a gateway version with a command-line UI (`"${XOJO_CMDLINE_TIGHTENER_RELEASE}"`)
 - a gateway version with a graphical UI (`"${XOJO_UI_TIGHTENER_RELEASE}"`)
 
-The gateway versions were written in Xojo, using he XojoTightener.xojo_plugin plug-in. In the future, many more gateway options can become available - building a gateway coordinator from scratch is a good test-case for any new Tightener plug-ins or DLLs I create. 
+In the future, many more gateway options can become available - building a gateway coordinator from scratch is a good test-case for any new Tightener plug-ins or DLLs I create. 
 
 Edit the config file:
 
