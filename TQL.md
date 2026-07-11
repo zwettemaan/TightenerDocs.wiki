@@ -106,6 +106,7 @@ See `TightenerDocs/CurrentRelease/SampleScripts` for working examples:
 - `hello.tql`
 - `idMakePDF.tql`
 - `localMakePDF.tql`
+- `localWhichInDesignCoordinator.tql`
 - `remoteAccessInDesignAppName.tql`
 - `remoteCloseAllInDesignDocs.tql`
 - `rt_makePDF.tql`
