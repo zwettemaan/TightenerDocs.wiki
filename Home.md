@@ -2,7 +2,7 @@
 
 Tightener is automation glue for creative applications and related tools. It provides a small node/message architecture and the TQL language for orchestrating work close to the application or object model that owns the data.
 
-Sensitive information and proprietary projects are maintained in a private wiki. More info in the private wiki.
+There is also a private wiki with more information.
 
 ## Start Here
 
@@ -11,12 +11,12 @@ Sensitive information and proprietary projects are maintained in a private wiki.
 - [TQL](TQL)
 - [Tightener Documentation Index](Tightener-Docs)
 
-## Public Topics
+## Topics
 
 - What Tightener is and why it exists.
-- The public architecture concepts: nodes, services, coordinators, gateways, selectors, and TQL.
+- Architecture concepts: nodes, services, coordinators, gateways, selectors, and TQL.
 - Basic installation, removal, configuration, and command-line usage.
-- Public examples and cookbook-style notes.
+- Examples and cookbook-style notes.
 
 ## Operations
 
@@ -28,4 +28,3 @@ Sensitive information and proprietary projects are maintained in a private wiki.
 - [Command Line Switches](Tightener-Command-Line-Switches)
 - [Environment and System Info](Environment-and-System-Info)
 - [Cookbook](Cookbook)
-

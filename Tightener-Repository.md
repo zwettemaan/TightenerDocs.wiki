@@ -1,8 +1,8 @@
-# Tightener Public Roadmap
+# Tightener Roadmap
 
 Tightener is made of several cooperating parts: a small C++ core, host adapters, TQL, local/remote node communication, and supporting tools.
 
-## Public Architecture Areas
+## Architecture Areas
 
 ### Core Runtime
 
@@ -32,4 +32,4 @@ Local nodes communicate through IPC-style mechanisms. Remote coordination is han
 
 ### Documentation
 
-This public wiki documents concepts and public usage.
+This wiki documents concepts and usage.

@@ -1,13 +1,13 @@
 # Tightener Documentation Index
 
-This public wiki is the high-level map for Tightener concepts and public usage.
+This wiki is the high-level map for Tightener concepts and usage.
 
 ## Wiki Pages
 
 - [Home](Home)
 - [What is Tightener?](What-is-Tightener%3F)
 - [Tightener Architecture](Tightener-Architecture)
-- [Tightener Public Roadmap](Tightener-Repository)
+- [Tightener Roadmap](Tightener-Repository)
 - [TQL](TQL)
 - [Installing](Installing)
 - [Removing](Removing)
@@ -18,12 +18,12 @@ This public wiki is the high-level map for Tightener concepts and public usage.
 - [Environment and System Info](Environment-and-System-Info)
 - [Cookbook](Cookbook)
 
-## Public Documentation Scope
+## Documentation Scope
 
-Use the public wiki for:
+Use this wiki for:
 
 - concepts
-- public setup and usage
-- public command/configuration notes
-- public TQL language notes
-- public examples
+- setup and usage
+- command/configuration notes
+- TQL language notes
+- examples
