@@ -104,6 +104,33 @@ cd_scripts
 editFile copyConfigMac
 ```
 
+## editPrefs
+
+Calls a text editor to edit `net.tightener.preferences.json`, an optional
+file in the operating system's standard preferences location (not the
+`SysConfig` directory used by `config.ini`):
+
+- Mac: `~/Library/Preferences/net.tightener.preferences.json`
+- Windows: `%APPDATA%\net.tightener.preferences.json`
+- Linux: `~/.net.tightener.preferences.json`
+
+This file is only needed for one advanced setting: `appDataName`. It lets
+you point every Tightener component (the coordinator, PluginInstaller,
+host-app plugins, ...) at an app-data folder other than the default
+`net.tightener`, so you can run a fully separate, isolated setup - its own
+logs, config, and installed-product state - alongside your normal one.
+Most users never need this file at all.
+
+```json
+{
+  "appDataName": "net.tightener.myOtherSetup"
+}
+```
+
+Quit everything Tightener-related before changing this and relaunch
+afterwards - the resolved folder name is cached for the lifetime of each
+running process.
+
 ## evalTQL
 
 Evaluate a string in TQL (Tightener Query Language).
