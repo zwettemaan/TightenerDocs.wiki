@@ -38,6 +38,8 @@ This command will change directory into the local data directory used by Tighten
 - Windows: `%APPDATA%\net.tightener`
 - Linux: `~/.net.tightener/net.tightener`
 
+Note: `net.tightener` is the default name of this folder. If the optional preferences file sets `appDataName` (see `editPrefs`), that name is used instead. (On Linux, both occurrences of the name change.) `cd_settings` and the other scripts follow it.
+
 This directory contains the following subdirectories:
 
 ### Logs

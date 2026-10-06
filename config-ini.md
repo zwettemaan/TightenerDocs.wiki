@@ -10,6 +10,8 @@ Tightener is driven by a monolithic `config.ini` file.
 - Mac: `~/Library/Application Support/net.tightener/SysConfig/config.ini`
 - Linux: `~/.net.tightener/net.tightener/SysConfig/config.ini` 
 
+Note: `net.tightener` is the default name of this folder. If the optional preferences file sets `appDataName` (see `editPrefs`), that name is used instead. (On Linux, both occurrences of the name change.)
+
 ### Sharing a config.ini
 
 You can install Tightener on multiple networked computers, and use Tightener to handle the interactions between multi-computer systems, creating a Tightener 'swarm'.
